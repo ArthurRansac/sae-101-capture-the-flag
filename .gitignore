@@ -2,4 +2,5 @@ build/
 *.o
 documentation/
 .qtcreator/
-
+Makefile
+.qmake.stash
