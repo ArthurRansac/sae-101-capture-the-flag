@@ -12,6 +12,7 @@
 #include "type.h"
 
 
+
 void pause(double duree);
 
 std::string menuPrincipal(parametres & params);
@@ -30,7 +31,7 @@ void GestionCuseur(unsigned & posCurseur,const char c, const parametres & params
 
 bool GestionMenuChoixMode(const std::string choix,const parametres & params, std::vector<score> & ListeScores);
 
-unsigned recupererUnUnsignedImpaireDeUtilisateur(const std::string & kTextDemande);
+unsigned recupererUnUnsignedImpaireDeUtilisateur(const std::string & kTextDemande, const unsigned & seuil = 300);
 
 void menuChoixModificationTailleGrillePourModeAleatoire(parametres & params);
 

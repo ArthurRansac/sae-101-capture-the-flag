@@ -230,18 +230,17 @@ bool GestionMenuChoixMode(const string choix,const parametres & params, vector<s
     return true;
 }
 
-
 /**
  * @brief permet de récupérer avec une demande bien stylisé un entier naturel impaire par l'utilisateur, va redemander en boucle jusqua donner une bonne réponse
  * @param kTextDemande une string qui va expliquer à quoi va correspondre l'entier naturel demandé
  * @return l'entier naturel impaire demandé à l'utilisateur forcément valide car on redemande
  */
-unsigned recupererUnUnsignedImpaireDeUtilisateur(const string & kTextDemande)
+unsigned recupererUnUnsignedImpaireDeUtilisateur(const string & kTextDemande, const unsigned & seuil)
 {
     afficherDansUneBox(kTextDemande,2,1,kNoir,kCyan); // pas de couleur en base
     string Tmp;
-    for (cin >> Tmp;!isStringDigit(Tmp) || unsigned(stoi(Tmp))%2!=1 || unsigned(stoi(Tmp)) < 5; cin >> Tmp)
-        cout << "faut donner un nbr impaire enft" << endl;
+    for (cin >> Tmp;!isStringDigit(Tmp) || unsigned(stoi(Tmp))%2!=1 || unsigned(stoi(Tmp)) < 5 || unsigned(stoi(Tmp)) > seuil; cin >> Tmp)
+        cout << "faut donner un nbr impaire enft" << ", entre " << 5 << " et " << seuil << endl;
     return unsigned(stoi(Tmp));
 }
 
@@ -253,8 +252,8 @@ void menuChoixModificationTailleGrillePourModeAleatoire(parametres & params)
 {
     clearScreen();
     afficherDansUneBox("Choix des taille ",2,1,kNoir,kCyan);
-    params.nbrC =    recupererUnUnsignedImpaireDeUtilisateur("donner la taille horizontale");
-    params.nbrL =    recupererUnUnsignedImpaireDeUtilisateur("donner la taille vertical");
+    params.nbrC =    recupererUnUnsignedImpaireDeUtilisateur("donner la taille horizontale", 160);
+    params.nbrL =    recupererUnUnsignedImpaireDeUtilisateur("donner la taille vertical",40);
     afficherRevenirAuMenuPrincipal();
     getch(); // va attendre jusqua une entrée clavier pour arréter l'affichage et revenir au menu principal qui est la fonction qui l'appel
 }

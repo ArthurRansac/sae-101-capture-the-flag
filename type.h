@@ -59,7 +59,7 @@ struct score
 {
     std::string pseudo;
     unsigned nbCoups;
-    std::string niveau; // ex: "niveau1.yaml" ou "Aleatoire 11x11"
+    std::string niveau; // ex: "niveau1.yaml" ou "modeDup11x11"
 };
 
 
