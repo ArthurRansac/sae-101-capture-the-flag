@@ -9,12 +9,11 @@ university project in team of 3, dev a Capture the flag in the terminal on Ubunt
 
 # Important #
 
-- Objet interactif,  bonusNbCoup('B'), 
-- Lore implémentation et création
-- Rédiger les regles à la fin plutôt mais on peut commencer
-- Ecran fin de partie implémentation(easy) et création
-- ennemi 'M' all
-- mode 2 joueur avec sous menu pour affrontement et coopération avec different mode de jeu que pour le mode 2 joueur all
+- Lore implémentation et création (semi hard)
+- Rédiger les regles à la fin plutôt mais on peut commencer (easy)
+- Ecran fin de partie implémentation(easy) et création (besoin stylé donc hard)
+- ennemi 'M' all (...)
+- mode 2 joueur il manque juste l'implementation du mode capture & return (hard)
 
 # En plus #
 
