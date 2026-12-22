@@ -219,8 +219,8 @@ bool GestionMenuChoixMode(const string choix,const parametres & params, vector<s
     }
     if (choix == TextsBoutonModeJeu[3])
     {
-        lancerModeAleatoire(params,ListeScores, choix);
-        return false;
+        menuSelectionModeDeJeuDuo(params, ListeScores);
+        return true;
     }
     if (choix == TextsBoutonModeJeu[4])
     {
@@ -272,4 +272,73 @@ void menuRegle()
     afficherRevenirAuMenuPrincipal();
     getch(); // va attendre jusqua une entrée clavier pour arréter l'affichage et revenir au menu principal qui est la fonction qui l'appel
 
+}
+
+/**
+ * @brief affiche et gère le menu complet de choix des modes de jeu en duo et permet de revenir au menu précédent aussi, les differentes menu comme ça peuvent presque être réunis sous une fonction à voir pour la gestion du choix du menu qui est quand même complexe à factoriser
+ * @param params pour récupérer les différentes touches nécessaire dans la config
+ * @param ListeScores pour être transféré dans la selection du mode qui lui même la tranféfer au lancement du jeu qui en a besoin
+ *
+ */
+void menuSelectionModeDeJeuDuo(const parametres & params, vector<score> & ListeScores)
+{
+    vector<unsigned> BorduresW {unsigned(rand()%13+6),unsigned(rand()%8+2),unsigned(rand()%8+2)};
+    vector<unsigned> BorduresH {unsigned(rand()%8+1),unsigned(rand()%8+1),unsigned(rand()%8+1)};
+    vector<unsigned> CouleursPolice {kMagenta,kRouge,kCyan};
+    vector<unsigned> CouleursFond {kVert,kCyan,kRouge};
+
+    unsigned posCurseur (0);
+
+    clearScreen();
+    for (;;)
+    {
+        sousMenuInfoDeplacement(params);
+
+        unsigned garderAncienCouleur = CouleursFond[posCurseur];
+        CouleursFond[posCurseur] = kCouleurSelection;
+        afficherPlusieursBoxCoteACote(TextsBoutonModeJeuDuo, BorduresW,BorduresH,CouleursPolice,CouleursFond);
+        CouleursFond[posCurseur] = garderAncienCouleur;
+
+        char c;
+        c = getch();
+        GestionCuseur(posCurseur,c,params, TextsBoutonModeJeuDuo.size());
+
+        if (c == params.toucheSelect)
+        {
+            if (!GestionMenuChoixModeDuo(TextsBoutonModeJeuDuo[posCurseur],params,ListeScores))
+                return;
+        }
+        clearScreen();
+    }
+}
+
+/**
+ * @brief gère la selection d'un mode de jeu entre <aléatoire>, <chargement depuis fichier>, <campagne>, <revenir au menu principal> et appel les fonctions correspondante selon le choix fait
+ * @param choix le texte stocké dans constante.h du bouton appuyé pas l'utilisateur permet de savoir lequel à était appuyé tout simplement
+ * @param params pour pouvoir être transféré dans les différents lancement qui en ont besoin dont le jeu qui a besoin de la config
+ * @param ListeScores pour pouvoir être transféré dans les différents lancement qui en ont besoin dont le jeu qui a besoin de la liste des scores pour la mettre à jour
+ * @return on va lancer le jeu et à la fin seulement le return false va s'effectuer et nous permettre de dire à la fonction afficheSelectionModeDeJeu de aussi se stoper,
+ * et donc nous faire remonter directement au menu principal à la fin d'une partie. Si vrai c'est que rien a été fait ne devrait pas arriver mais on sait jamais
+ *  ( l'idée c'est que false nous fait revenir au menu principal )
+ */
+bool GestionMenuChoixModeDuo(const string choix,const parametres & params, vector<score> & ListeScores)
+{
+    clearScreen();
+    if (choix == TextsBoutonModeJeuDuo[0])
+    {
+        // lancement du jeu duo course
+        lancerModeAleatoire(params,ListeScores, choix);
+        return false;
+    }
+    if (choix == TextsBoutonModeJeuDuo[1])
+    {
+        // lancement du jeu duo capture & return
+        //lancerModeDepuisFichier(params,ListeScores);
+        return false;
+    }
+    {
+        // faut revenir au menu selection mode de jeu
+        return false;
+    }
+    return true;
 }

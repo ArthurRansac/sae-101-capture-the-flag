@@ -17,7 +17,7 @@ using namespace std;
 /**
  * @brief permet de vérifier si il existe au moins un chemin entre un point A et B en partant du point Depart sur la grille du labyrinthe et va recusivement
  *  aller dans chaque chemin possible tout en notant par ou elle est passé pour évtier de revenir sur son chemin et être beaucoup trop long
- *  pour de grand taille de labyrinthe @ représente les chemins déjà pris peut s'apparenter à un algortithme DFS déjà existant bien que ce soit 100% de mon oeuvre
+ *  pour de grand taille de labyrinthe @ représente les chemins déjà pris peut être comparer à une sorte d'algortithme DFS je pense
  * @param params pour récuprérer la config yaml et le symboleVide choisit par l'utilisateur ou celui par defaut
  * @param matModif une copie de la grille du jeu / labyrinthe pour pouvoir la modifier avec des @ sans avoir de problème après
  * @param posDepart la position de départ de la recherche / le point A

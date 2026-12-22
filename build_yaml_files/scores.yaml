@@ -17,3 +17,6 @@ scores:
   - pseudo: waffle
     nbCoups: 25
     niveau: rand11x11
+  - pseudo: jasdilan
+    nbCoups: 47
+    niveau: DuoRun41x31

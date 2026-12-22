@@ -36,4 +36,8 @@ void menuChoixModificationTailleGrillePourModeAleatoire(parametres & params);
 
 void menuRegle();
 
+void menuSelectionModeDeJeuDuo(const parametres & params, std::vector<score> & ListeScores);
+
+bool GestionMenuChoixModeDuo(const std::string choix,const parametres & params, std::vector<score> & ListeScores);
+
 #endif // MENU_PRINCIPAL_H

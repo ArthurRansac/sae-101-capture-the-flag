@@ -55,6 +55,7 @@ const unsigned kTailleMaxDuPseudo = 13; // ps liée avec l'affichage des pseudo 
 
 const std::vector<std::string> TextsBoutonMenuPrincipale {"selection mode de jeu", "choix taille grille", "consulter top10", "consulter regles"};
 const std::vector<std::string> TextsBoutonModeJeu {"aleatoire","charge depuis fichier", "campagne","2 joueur", "revenir au menu pricipal"};
+const std::vector<std::string> TextsBoutonModeJeuDuo {"course", "capture & retourner", "revenir au mode de jeu"};
 
 const std::vector<std::string> TextsNomFichiersCampagne {"build_yaml_files/campagne/niveau1.yaml",
                                                         "build_yaml_files/campagne/niveau2.yaml",

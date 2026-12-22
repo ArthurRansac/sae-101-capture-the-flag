@@ -133,7 +133,8 @@ void afficheMatrice2D (const matrice2D & mat, const parametres & params,const un
         }
         cout << '|' << endl;
     }
-
+    afficherLigneSymbole(mat[0].size(),'-', "                      ","|","|");
+    cout << endl;
 }
 
 /**
@@ -281,14 +282,22 @@ void afficherPlusieursBoxCoteACote(const vector<string> VecKtext,  vector<unsign
  * @param nbrCle le nombbre de cle détenu par le joueur pour pouvoir lui afficher
  */
 void afficherUiEtLabyrinthe(const matrice2D & mat,const position & joueur,const ushort & nbCoups, const string niveau,
-                            const parametres & params, const unsigned rayonBrouillardDeGuerre, const bool & estJour, const unsigned & nbrCle, const position & posJoueur2)
+                            const parametres & params, const unsigned rayonBrouillardDeGuerre, const bool & estJour, const unsigned & nbrCle,
+                            const position & posJoueur2,const ushort & nbCoups2, const unsigned & nbrCle2 )
 {
     cout << "niveau : " << niveau << endl;
     afficheMatrice2D(mat, params, rayonBrouillardDeGuerre, joueur, posJoueur2);
     cout << "nb coup: " << nbCoups << endl;
     //cout << "compteurJourNuit :" << compteurCoup << endl;
-    cout << "est Jour: " << estJour << endl;
     cout << "nbr cle: " << nbrCle << endl;
+    if (posJoueur2.ordonnee != 0 || posJoueur2.abscisse != 0) // ça veut dire que on est en mode 2 joueur
+    {
+        cout << "nb coup2: " << nbCoups2 << endl;
+        cout << "nbr cle2: " << nbrCle2 << endl;
+    }
+    cout << "est Jour: " << estJour << endl;
+
+
 
 }
 
