@@ -2,8 +2,8 @@
 university project in team of 3, dev a Capture the flag in the terminal on Ubuntu 
 
 # Complation / Execution
-Il faut compiler le projet et récupérer l'executable tp10 pour le mettre dans le même dossier que le dossier build_yaml_files qui va contenir tt les fichier de save ou conifg en yaml et autre
-Pour ce qui est du risque de push plein de .o ou l'executable lui même le gitignore doit gérer ça normalement
+- Il faut compiler le projet et récupérer l'executable tp10 pour le mettre dans le même dossier que le dossier build_yaml_files qui va contenir tt les fichier de save ou conifg en yaml et autre
+- Pour ce qui est du risque de push plein de .o ou l'executable lui même le gitignore doit gérer ça normalement
 
 ## TODO list ##
 
