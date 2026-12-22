@@ -4,3 +4,5 @@ documentation/
 .qtcreator/
 Makefile
 .qmake.stash
+.qtc_clangd/
+tp10

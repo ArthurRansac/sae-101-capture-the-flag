@@ -5,10 +5,9 @@
  * @date 2026-12-14
  */
 
-#include <predicat.h>
+#include "predicat.h"
 #include <iostream>
 #include <string>
-#include <labyrinthe.h>
 
 using namespace std;
 

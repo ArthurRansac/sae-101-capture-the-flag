@@ -7,19 +7,10 @@
 
 #include <iostream>
 #include <vector>
-#include <cctype>
-#include <algorithm>
-#include <constantes.h>
-#include <type.h>
-#include <affichage.h>
-#include <jeu.h>
-#include <labyrinthe.h>
+#include "type.h"
 #include <string>
-#include <scores.h>
-#include <predicat.h>
-#include <menu_principal.h>
-#include <chemin.h>
-#include <chargement_fichier.h>
+#include "menu_principal.h"
+#include "chargement_fichier.h"
 
 using namespace std;
 
@@ -35,7 +26,7 @@ int main () {
     // charger les parametres depuis yaml
     parametres params;
 
-    initParams(params, "config.yaml");
+    initParams(params, "build_yaml_files/config.yaml");
 
 
 
@@ -64,7 +55,7 @@ int main () {
 
     // chager les scores
     vector<score> listeScores;
-    listeScores = chargerScores("scores.yaml");
+    listeScores = chargerScores("build_yaml_files/scores.yaml");
     // le ppal en gros
     for (;;)
     {

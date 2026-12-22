@@ -1,0 +1,40 @@
+nbLignes: 7
+nbColonnes: 11
+joueur:
+  ordonnee: 1
+  abscisse: 1
+drapeau:
+  ordonnee: 5
+  abscisse: 9
+nbClePorte: 1
+cle:
+  ordonnee: 2
+  abscisse: 5
+porte:
+  ordonnee: 6
+  abscisse: 3
+nbTeleporteur: 2
+tp1:
+  ordonnee: 3
+  abscisse: 9
+tp2:
+  ordonnee: 1
+  abscisse: 9
+tp1:
+  ordonnee: 2
+  abscisse: 9
+tp2:
+  ordonnee: 4
+  abscisse: 9
+nbBonus: 1
+bonus:
+  ordonnee: 4
+  abscisse: 7
+grille:
+  ###########
+  #   #     #
+  # # # ### #
+  # #     # #
+  # ##### # #
+  #       # #
+  ###########

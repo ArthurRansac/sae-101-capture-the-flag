@@ -5,17 +5,15 @@
  * @date 2026-12-7
  */
 
-#include <jeu.h>
-#include <type.h>
-#include <constantes.h>
+#include "jeu.h"
+#include "type.h"
+#include "constantes.h"
 #include <iostream>
-#include <labyrinthe.h>
-#include <map>
-#include <fstream>
-#include <affichage.h>
-#include <predicat.h>
-#include <scores.h>
-#include <chargement_fichier.h>
+#include "labyrinthe.h"
+#include "affichage.h"
+#include "predicat.h"
+#include "scores.h"
+#include "chargement_fichier.h"
 
 using namespace std;
 
@@ -197,30 +195,15 @@ void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores,
     ajouterDesPorteEtCleDansLeLabyrinthe(mat,params, joueur);
     mapTp = ajouterDesTeleporteursDansLeLabyrinthe(mat,params);
     ajouterDesBonusDansLeLabyrinthe(mat,params);
-    // lancement du jeu en fonction du mode later car en aléatoire ptetre on aura plusieur sous mode à voir.
+    // lancement du jeu en fonction du mode ici le mode 2 joueur
     if (choix == TextsBoutonModeJeu[3])
     {
-        // il faut cut la ligne du haut du labyrinth
+        // il faut cut la ligne du haut du labyrinth pour relier les 2 joueur et donc moins inégalité et une sorte de ligne de départ
         mettreVideLigneLabyrinthe(mat, 1, params);
         lancementJeu2joueur(mat,joueur,drapeau, nbCoups, niveau,params, ListeScores, mapTp);
     }
     else
         lancementJeuOriginal(mat,joueur,drapeau, nbCoups, niveau,params, ListeScores, mapTp);
-}
-
-/**
- * @brief Permet de remplir une ligne de vide sans casser les bordure et enlever les joueur
- * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
- * @param lin le numéro de la ligne à enelever en partant de 0
- * @param mat la grille du labyrtinthe que l'on va modifier
- */
-void mettreVideLigneLabyrinthe(matrice2D & mat , const unsigned & lin, const parametres & params)
-{
-    for (unsigned i (1); i < mat[0].size()-1 ; ++i)
-    {
-        if (mat[lin][i] != params.symboleJoueur)
-            mat[lin][i] = params.symboleVide;
-    }
 }
 
 
@@ -283,10 +266,10 @@ void lancerModeDepuisFichier(const parametres & params, vector<score> & ListeSco
     bool loadSucces = false;
     for (;!loadSucces;)
     {
-
         string nomFichier;
         cout << "donner le nom du fichier pour le load:" << endl;
         cin >> nomFichier;
+        nomFichier = prefixNameFichierPresonnalisable + nomFichier;
         loadSucces = initJeuFichier(nomFichier, mat, joueur, drapeau, params, mapTp);
         niveau = nomFichier;
     }
@@ -363,9 +346,12 @@ void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau,
 void gestionScoreFinPartie(vector<score> & ListeScores,const ushort & nbCoups,const string & niveau)
 {
     string pseudo;
-    // il faut une gestion du pseudo pour éviter aussi une taille trop grande
-    cout << "donner un pseudo(sans espace):" << endl;
-    cin >> pseudo;
+    // gestion du pseudo pour éviter aussi une taille trop grande en vrai on gère tt ça dans l'affichage mais bon faut quand même limiter
+    for (;pseudo.size() > 15 || pseudo.size() <= 2;)
+    {
+        cout << "donner un pseudo(sans espace, taille >2 et <15 lettres):" << endl;
+        cin >> pseudo;
+    }
 
     // ajouter le nouveau score
     ajouterScore(ListeScores, score{pseudo, nbCoups, niveau});
@@ -373,7 +359,7 @@ void gestionScoreFinPartie(vector<score> & ListeScores,const ushort & nbCoups,co
 
     triListeScore(ListeScores);
 
-    sauvegarderScores("scores.yaml" ,ListeScores);
+    sauvegarderScores("build_yaml_files/scores.yaml" ,ListeScores);
 }
 
 /**

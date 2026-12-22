@@ -8,7 +8,7 @@
  * @date 2026-12-10
  */
 
-#include <type.h>
+#include "type.h"
 
 char getch();
 

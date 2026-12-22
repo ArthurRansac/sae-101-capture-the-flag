@@ -8,7 +8,7 @@
  * @date 2026-12-10
  */
 
-#include <type.h>
+#include "type.h"
 
 
 
@@ -34,6 +34,8 @@ position choisirUnePositionAleatoireDansLeLabyrinthe(const matrice2D & mat);
 std::vector<position> ajouterDesBonusDansLeLabyrinthe(matrice2D & mat, const parametres & params);
 
 double calculerDistanceEntre2Position(const position & p1, const position & p2);
+
+void mettreVideLigneLabyrinthe(matrice2D & mat , const unsigned & lin, const parametres & params);
 
 
 #endif // LABYRINTHE_H

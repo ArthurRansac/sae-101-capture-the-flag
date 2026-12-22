@@ -9,7 +9,7 @@
  */
 
 #include <string>
-#include <type.h>
+#include "type.h"
 
 
 bool estCorrompu(const std::string strCheck,std::string & ligneCourante);

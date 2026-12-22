@@ -5,14 +5,13 @@
  * @date 2026-12-7
  */
 
-#include <chargement_fichier.h>
-#include <type.h>
-#include <constantes.h>
+#include "chargement_fichier.h"
+#include "type.h"
+#include "constantes.h"
 #include <fstream>
 #include <iostream>
-#include <predicat.h>
-#include <jeu.h>
-#include <labyrinthe.h>
+#include "predicat.h"
+#include "labyrinthe.h"
 
 using namespace std;
 

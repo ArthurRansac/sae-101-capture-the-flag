@@ -9,7 +9,7 @@
  * @date 2026-12-16
  */
 
-#include <type.h>
+#include "type.h"
 
 
 bool chercheSiIlExisteUnCheminEntrePointAetB(const parametres & params,matrice2D & matModif, const position & posDepart, const position & posFinal);

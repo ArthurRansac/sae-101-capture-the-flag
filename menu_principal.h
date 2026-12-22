@@ -9,7 +9,7 @@
  */
 
 
-#include <type.h>
+#include "type.h"
 
 
 void pause(double duree);
@@ -26,7 +26,7 @@ void menuSelectionModeDeJeu(const parametres & params, std::vector<score> & List
 
 void sousMenuRevenirAuMenuPrincipal();
 
-void GestionCuseur(unsigned & posCurseur,const char c, const parametres & params);
+void GestionCuseur(unsigned & posCurseur,const char c, const parametres & params, const size_t positionMax);
 
 bool GestionMenuChoixMode(const std::string choix,const parametres & params, std::vector<score> & ListeScores);
 

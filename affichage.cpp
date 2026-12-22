@@ -5,16 +5,15 @@
  * @date 2026-12-7
  */
 
-#include <affichage.h>
+#include "affichage.h"
 #include <iostream>
-#include <constantes.h>
-#include <type.h>
+#include "constantes.h"
+#include "type.h"
 #include <termios.h>
 #include <unistd.h>
 #include <algorithm>
-#include <cmath> // abs
-#include <predicat.h>
-#include <labyrinthe.h>
+#include "predicat.h"
+#include "labyrinthe.h"
 
 using namespace std;
 

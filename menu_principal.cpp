@@ -5,17 +5,15 @@
  * @date 2026-12-14
  */
 
-#include <menu_principal.h>
-#include <constantes.h>
-#include <affichage.h>
+#include "menu_principal.h"
+#include "constantes.h"
+#include "affichage.h"
 #include <iostream>
 #include <ctime>
-#include <random> // rendre les menus aléatoire à chaque intialisation pour plus de peps
-#include <scores.h>
-#include <jeu.h>
-#include <predicat.h>
-#include <fstream>
-#include <chargement_fichier.h>
+#include "scores.h"
+#include "jeu.h"
+#include "predicat.h"
+#include "chargement_fichier.h"
 
 using namespace std;
 
@@ -63,7 +61,7 @@ string menuPrincipal(parametres & params)
 
         char c;
         c = getch(); // regarde si on donne une instruction
-        GestionCuseur(posCurseur,c,params);
+        GestionCuseur(posCurseur,c,params, TextsBoutonMenuPrincipale.size());
         if (c == params.toucheSelect)
             return TextsBoutonMenuPrincipale[posCurseur];
         clearScreen();
@@ -92,14 +90,15 @@ void sousMenuInfoDeplacement(const parametres & params)
  * @param posCurseur l'index du curseur commencant à 0
  * @param c la touche appuyer par l'utilisateur
  * @param params pour récupérer les touche config et comparer avec c (savoir si on va à gauche droite ou rien)
+ * @param positionMax le nombre de bouton dans le menu donc la position max à laquelle peut aller le curseur avant de revenir au début
  */
-void GestionCuseur(unsigned & posCurseur,const char c, const parametres & params)
+void GestionCuseur(unsigned & posCurseur,const char c, const parametres & params, const size_t positionMax)
 {
     if (c == params.toucheDroite)
         posCurseur+=1;
     if (c == params.toucheGauche)
         posCurseur-=1;
-    posCurseur=posCurseur%TextsBoutonMenuPrincipale.size();
+    posCurseur=posCurseur%unsigned(positionMax);
 }
 
 /**
@@ -177,7 +176,7 @@ void menuSelectionModeDeJeu(const parametres & params, vector<score> & ListeScor
 
         char c;
         c = getch();
-        GestionCuseur(posCurseur,c,params);
+        GestionCuseur(posCurseur,c,params, TextsBoutonModeJeu.size());
 
         if (c == params.toucheSelect)
         {

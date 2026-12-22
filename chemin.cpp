@@ -7,12 +7,10 @@
  */
 
 
-#include <chemin.h>
+#include "chemin.h"
 #include <iostream>
-#include <type.h>
-#include <constantes.h>
-#include <predicat.h>
-#include <affichage.h>
+#include "type.h"
+#include "predicat.h"
 
 using namespace std;
 

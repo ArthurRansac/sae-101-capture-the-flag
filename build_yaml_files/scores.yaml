@@ -1,0 +1,19 @@
+scores:
+  - pseudo: dada
+    nbCoups: 20
+    niveau: build_yaml_files/niveau_personnalisable/niveauTest.yaml
+  - pseudo: duo1
+    nbCoups: 21
+    niveau: rand11x11
+  - pseudo: sssss
+    nbCoups: 22
+    niveau: niveau1.yaml 
+  - pseudo: best
+    nbCoups: 23
+    niveau: rand11x11
+  - pseudo: jaosn
+    nbCoups: 24
+    niveau: rand11x11 
+  - pseudo: waffle
+    nbCoups: 25
+    niveau: rand11x11

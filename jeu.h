@@ -8,8 +8,8 @@
  * @date 2026-12-10
  */
 
-#include <type.h>
-#include <constantes.h>
+#include "type.h"
+#include "constantes.h"
 #include <iostream>
 
 
@@ -37,6 +37,5 @@ void gestionScoreFinPartie(std::vector<score> & ListeScores,const ushort & nbCou
 
 void lancementJeu2joueur(matrice2D & mat,position & joueur, position & drapeau, ushort & nbCoups, const std::string niveau, const parametres & params, std::vector<score> & ListeScores,Teleporteurs & mapTp);
 
-void mettreVideLigneLabyrinthe(matrice2D & mat , const unsigned & lin, const parametres & params);
 
 #endif // JEU_H

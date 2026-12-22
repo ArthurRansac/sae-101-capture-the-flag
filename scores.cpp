@@ -5,15 +5,14 @@
  * @date 2026-12-13
  */
 
-#include <scores.h>
+#include "scores.h"
 #include <fstream> // lecture de fichier
 #include <iostream>
-#include <labyrinthe.h> // pour utiliser les certaines fonction de chargement et lecture de fichier yaml
+//#include "labyrinthe.h" // pour utiliser les certaines fonction de chargement et lecture de fichier yaml
                         // qui peuvent fonctionner pour le chargement des scores
-#include <affichage.h>
+#include "affichage.h"
 #include <algorithm> // sort
-#include <predicat.h>
-#include <chargement_fichier.h>
+#include "predicat.h"
 
 using namespace std;
 
@@ -67,7 +66,8 @@ bool sauvegarderScores (const string & nomFichier, const vector<score> & listeSc
 void triListeScore(vector<score> & listeScores)
 {
     sort(listeScores.begin(), listeScores.end(), comparePourTrieNbCoup);
-    listeScores.resize(10); // demandé tp13
+    if (listeScores.size() > 10)
+        listeScores.resize(10); // demandé tp13 à voir
 }
 
 /**

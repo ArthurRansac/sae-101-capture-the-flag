@@ -1,7 +1,7 @@
 #ifndef CHARGEMENT_FICHIER_H
 #define CHARGEMENT_FICHIER_H
 
-#include <type.h>
+#include "type.h"
 
 std::map<std::string, char> chargerConfigYAML (const std::string & nomFichier,
                                     const std::map<std::string, char> & configDefaut);

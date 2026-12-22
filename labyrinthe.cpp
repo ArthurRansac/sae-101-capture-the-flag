@@ -5,20 +5,16 @@
  * @date 10/12/2026
  */
 
-#include <labyrinthe.h>
-#include <constantes.h>
+#include "labyrinthe.h"
+#include "constantes.h"
 #include <random>
 #include <stack>
 #include <algorithm>
-#include <type.h>
-#include <fstream>
+#include "type.h"
 #include <iostream>
-#include <string>
-#include <jeu.h>
-#include <affichage.h>
-#include <chemin.h>
+#include "chemin.h"
 #include <cmath>
-#include <predicat.h>
+#include "predicat.h"
 
 
 using namespace std;
@@ -344,4 +340,22 @@ vector<position> ajouterDesBonusDansLeLabyrinthe(matrice2D & mat, const parametr
         }
     }
     return vecPosBonus;
+}
+
+/**
+ * @brief Permet de remplir une ligne de vide sans casser les bordure et enlever les joueur
+ * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
+ * @param lin le numéro de la ligne à enelever en partant de 0
+ * @param mat la grille du labyrtinthe que l'on va modifier
+ */
+void mettreVideLigneLabyrinthe(matrice2D & mat , const unsigned & lin, const parametres & params)
+{
+    for (unsigned i (1); i < mat[0].size()-1 ; ++i)
+    {
+        if (mat[lin][i] != params.symboleJoueur || mat[lin][i] != params.symboleTeleporteur ||
+            mat[lin][i] != params.symboleCle || mat[lin][i] != params.symboleDrapeau) // on sait jamais si plus tard le drapeau spawn au hasard
+        {
+            mat[lin][i] = params.symboleVide;
+        }
+    }
 }

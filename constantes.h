@@ -11,6 +11,7 @@
 
 #include <string>
 #include <map>
+#include <vector>
 
 const unsigned kReset   (0);
 const unsigned kNoir    (30);
@@ -55,9 +56,15 @@ const unsigned kTailleMaxDuPseudo = 13; // ps liée avec l'affichage des pseudo 
 const std::vector<std::string> TextsBoutonMenuPrincipale {"selection mode de jeu", "choix taille grille", "consulter top10", "consulter regles"};
 const std::vector<std::string> TextsBoutonModeJeu {"aleatoire","charge depuis fichier", "campagne","2 joueur", "revenir au menu pricipal"};
 
-const std::vector<std::string> TextsNomFichiersCampagne {"campagne/niveau1.yaml", "campagne/niveau2.yaml", "campagne/niveau3.yaml", "campagne/niveau4.yaml", "campagne/niveau5.yaml"};
+const std::vector<std::string> TextsNomFichiersCampagne {"build_yaml_files/campagne/niveau1.yaml",
+                                                        "build_yaml_files/campagne/niveau2.yaml",
+                                                        "build_yaml_files/campagne/niveau3.yaml",
+                                                        "build_yaml_files/campagne/niveau4.yaml",
+                                                        "build_yaml_files/campagne/niveau5.yaml"};
 
-const std::string kNomFichierRegle = "regle";
+const std::string prefixNameFichierPresonnalisable = "build_yaml_files/niveau_personnalisable/";
+
+const std::string kNomFichierRegle = "build_yaml_files/regle";
 
 const std::map<std::string, char> kConfigDefaut =
 {
