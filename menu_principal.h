@@ -27,7 +27,7 @@ void menuSelectionModeDeJeu(const parametres & params, std::vector<score> & list
 
 void sousMenuRevenirAuMenuPrincipal();
 
-void GestionCuseur(unsigned & posCurseur,const char c, const parametres & params, const size_t positionMax);
+void GestionCuseur(int & posCurseur,const char c, const parametres & params, const size_t positionMax);
 
 bool GestionMenuChoixMode(const std::string choix,const parametres & params, std::vector<score> & listeScores);
 

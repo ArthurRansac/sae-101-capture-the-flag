@@ -40,7 +40,7 @@ void menuPrincipal(parametres & params, vector<score> & listeScores )
     // seed pour l'aléatoire
     srand(time(NULL));
 
-    unsigned posCurseur (0);
+    int posCurseur (0);
     couleurPolice(kNoir);
     couleurFond(kBlanc);
     cout << rand() << endl;
@@ -51,7 +51,7 @@ void menuPrincipal(parametres & params, vector<score> & listeScores )
 
     clearScreen();
 
-    // le ppal
+    // le ppal (faudrait peut être pouvoir quitter le jeu ^^ avec une touche autre que ctrl+C en vrai)
     for (;;)
     {
 
@@ -95,13 +95,15 @@ void sousMenuInfoDeplacement(const parametres & params)
  * @param params pour récupérer les touche config et comparer avec c (savoir si on va à gauche droite ou rien)
  * @param positionMax le nombre de bouton dans le menu donc la position max à laquelle peut aller le curseur avant de revenir au début
  */
-void GestionCuseur(unsigned & posCurseur,const char c, const parametres & params, const size_t positionMax)
+void GestionCuseur(int & posCurseur,const char c, const parametres & params, const size_t positionMax)
 {
     if (c == params.toucheDroite)
         posCurseur+=1;
     if (c == params.toucheGauche)
         posCurseur-=1;
-    posCurseur=posCurseur%unsigned(positionMax);
+    posCurseur= ( (posCurseur%int(positionMax))+positionMax ) % int(positionMax); // il faut que même en négatif on est -1%4 congru à 3 pour revenir
+                                                                              //    par la gauche à la fin la ça donne en négatif donc faut revenir en positif
+                                                                              // source de l'idée : https://stackoverflow.com/questions/14997165/fastest-way-to-get-a-positive-modulo-in-c-c
 }
 
 /**
@@ -164,7 +166,7 @@ void menuSelectionModeDeJeu(const parametres & params, vector<score> & listeScor
     vector<unsigned> CouleursPolice {kMagenta,kRouge,kCyan,kBlanc,kBlanc};
     vector<unsigned> CouleursFond {kVert,kCyan,kRouge,kBleu,kNoir};
 
-    unsigned posCurseur (0);
+    int posCurseur (0);
 
     clearScreen();
     for (;;)
@@ -289,7 +291,7 @@ void menuSelectionModeDeJeuDuo(const parametres & params, vector<score> & listeS
     vector<unsigned> CouleursPolice {kMagenta,kRouge,kCyan};
     vector<unsigned> CouleursFond {kVert,kCyan,kRouge};
 
-    unsigned posCurseur (0);
+    int posCurseur (0);
 
     clearScreen();
     for (;;)
@@ -335,6 +337,7 @@ bool GestionMenuChoixModeDuo(const string choix,const parametres & params, vecto
     if (choix == TextsBoutonModeJeuDuo[1])
     {
         // lancement du jeu duo capture & return
+        lancerModeAleatoire(params,listeScores, choix);
         return false;
     }
     {

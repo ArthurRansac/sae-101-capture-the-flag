@@ -1,4 +1,4 @@
-/**
+ /**
  * @file labyrinthe.cpp
  * @brief création du labyrinthe à partir d'un fichier yaml, aide du tp13
  * @author Arthur Ransac
@@ -94,10 +94,6 @@ void genererLabyrinthe(matrice2D & labyrinthe, unsigned nbLignes, unsigned nbCol
         }
     }
 }
-
-
-
-
 
 /**
  * @brief permet tout en évitant les erreurs de position qui dépasse la matrice de placer un symbole dans une case
@@ -282,7 +278,6 @@ void ajouterDesPorteEtCleDansLeLabyrinthe(matrice2D & mat,const parametres & par
     mat = matFinal;
 }
 
-
 /**
  * @brief permet d'ajouter un nombre de téléporteur liée en fonction de la taille de la matrice et du nbr de vide et d'une distance entre les 2 minimum elle meme en fonction de la tailel de la matrice
  *  en vérifiant à chaque fois que aucune porte ne bloque le chemin sans avoir une clé pour l'ouvrir avant
@@ -319,6 +314,11 @@ Teleporteurs ajouterDesTeleporteursDansLeLabyrinthe(matrice2D & mat,const parame
 
 }
 
+/**
+ * @brief permet d'ajouter un nombre de bonus liée en fonction de la taille de la matrice et du nbr de vide en vérifiant qu'il y a bien rien à cette endroit
+ * @param mat la grille du jeu / labyrinthe
+ * @param params pour récuprérer la config yaml et le symboleVide choisit par l'utilisateur ou celui par defaut
+ */
 vector<position> ajouterDesBonusDansLeLabyrinthe(matrice2D & mat, const parametres & params)
 {
     vector<position> vecPosBonus;
@@ -352,8 +352,8 @@ void mettreVideLigneLabyrinthe(matrice2D & mat , const unsigned & lin, const par
 {
     for (unsigned i (1); i < mat[0].size()-1 ; ++i)
     {
-        if (mat[lin][i] != params.symboleJoueur || mat[lin][i] != params.symboleTeleporteur ||
-            mat[lin][i] != params.symboleCle || mat[lin][i] != params.symboleDrapeau) // on sait jamais si plus tard le drapeau spawn au hasard
+        if (mat[lin][i] != params.symboleJoueur && mat[lin][i] != params.symboleTeleporteur &&
+            mat[lin][i] != params.symboleCle && mat[lin][i] != params.symboleDrapeau) // on sait jamais si plus tard le drapeau spawn au hasard qu'on le coupe pas
         {
             mat[lin][i] = params.symboleVide;
         }

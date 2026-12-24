@@ -11,12 +11,29 @@
 #include <vector>
 #include "constantes.h"
 
-
 struct position
 {
     unsigned abscisse;
     unsigned ordonnee;
 }; // un type représentant une coordonnée dans la grille
+
+// pour pouvoir délimiter les joueurs en duo et leurs drapeau respectif et autre information
+struct joueur
+{
+    position pos;
+    ushort nbCoup = 0;
+    unsigned nbCle = 0;
+    // pour le mode 2 joueur notamment capture & return
+    unsigned numJoueur = 1;
+    position basePos;
+    bool aDrapeauAdverse = false;
+};
+
+struct drapeau
+{
+    position pos;
+    unsigned numDrapeau = 1; // utile pour le mode Capture & Return
+};
 
 typedef std::vector <char> ligne; // un type représentant une ligne de la grille
 typedef std::vector <ligne> matrice2D; // un type représentant la grille

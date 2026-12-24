@@ -37,7 +37,7 @@ const char kToucheHautDefaut = 'z';
 const char kToucheBasDefaut = 's';
 const char kToucheGaucheDefaut = 'q';
 const char kToucheDroiteDefaut = 'd';
-const char kToucheSelectDefaut = 'h';
+const char kToucheSelectDefaut = 'e';
 
 
 const char kToucheGaucheDefaut2 = 'k';
@@ -45,13 +45,13 @@ const char kToucheDroiteDefaut2 = 'm';
 const char kToucheHautDefaut2 = 'o';
 const char kToucheBasDefaut2 = 'l';
 
-const unsigned kNbrLigneDefaut = 31;
-const unsigned kNbrColonneDefaut = 41;
+const unsigned kNbrLigneDefaut = 11;
+const unsigned kNbrColonneDefaut = 11;
 const unsigned kNbrPorteMax = 12;
 const unsigned kRayonBrouillardDeGuerreJourDefaut = 9;
 const unsigned kRayonBrouillardDeGuerreNuitDefaut = 6;
 
-const unsigned kTailleMaxDuPseudo = 13; // ps liée avec l'affichage des pseudo dans le classement aussi
+const unsigned kTailleMaxDuPseudo = 13; // ps liée avec l'affichage des pseudo dans le classement aussi ça fait la taille max de l'affichage des scores donc aussi du niveau du nbCoup et tt
 
 const std::vector<std::string> TextsBoutonMenuPrincipale {"selection mode de jeu", "choix taille grille", "consulter top10", "consulter regles"};
 const std::vector<std::string> TextsBoutonModeJeu {"aleatoire","charge depuis fichier", "campagne","2 joueur", "revenir au menu pricipal"};

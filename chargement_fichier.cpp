@@ -88,34 +88,24 @@ void initParams (parametres & params, const string & nomFichierConfig)
  * @param pos une position qui va recevoir les élements
  * @param ifs le lecteur du fichier pour pouvoir récuprer les lignes nécessaire avec getline(ifs, ligne)
  * @return vrai si l'extraction de la position fonctionne faut sinon
- * @bug ne prend pas en compte si la valeurs associé est pas un chiffre
  */
 bool recupUnePosition(position & pos,ifstream & ifs)
 {
-    string ligne;
-    // on peut pas utiliser recupUnsignedNbrDepuisLigne car il prend un ifs pour récup la prochaine ligne donc pas compatible
-    getline(ifs, ligne);
-    // vérification
-    if (estCorrompu("  ordonnee", ligne))
-        return false;
-    pos.ordonnee = stoi(ligne.substr(ligne.find(':')+2));
 
-    getline(ifs, ligne);
-    // vérification
-    if (estCorrompu("  abscisse", ligne))
-        return false;
-    pos.abscisse = stoi(ligne.substr(ligne.find(':')+2));
+    // on peut pas utiliser recupUnsignedNbrDepuisLigne car il prend un ifs pour récup la prochaine ligne donc pas compatible
+    recupUnsignedNbrDepuisLigne(pos.ordonnee, ifs, "  ordonnee");
+
+    recupUnsignedNbrDepuisLigne(pos.abscisse, ifs, "  abscisse");
 
     return true;
 }
 
 /**
- * @brief permet de récupérer un nombre entier naturel sur la prochaine ligne avec vérification du prefix mais pas du type prefix: 123
+ * @brief permet de récupérer un nombre entier naturel sur la prochaine ligne avec vérification du prefix mais pas du type prefix: 123 avec le bon nombre d'espace
  * @param n une référence de la variable qui va recevoir l'entier naturel récupéré
  * @param ifs le lecteur du fichier pour pouvoir récuprer les lignes nécessaire avec getline(ifs, ligne)
  * @param prefix une string pour comparer la première partie de la ligne du fichier yaml pour éviter des erreurs
  * @return vrai si l'extraction du nombre entier fonctionne faut sinon
- * @bug ne prend pas en compte si la valeurs associé est pas un chiffre
  */
 bool recupUnsignedNbrDepuisLigne(unsigned & n,ifstream & ifs, const string prefix)
 {
@@ -124,7 +114,16 @@ bool recupUnsignedNbrDepuisLigne(unsigned & n,ifstream & ifs, const string prefi
     // vérification
     if (estCorrompu(prefix, ligne))
         return false;
-    n = unsigned(stoi(ligne.substr(ligne.find(':')+2))); // > 0
+    // pas de prblm si jamais il y a pas de : car estCorrompu s'en occupe ^^
+    if  (ligne.find(':')+2 >= ligne.size()) // dans ce cas on risque un débordement de tableau
+        return false;
+    ligne = ligne.substr(ligne.find(':')+2);
+    if (!isStringDigit(ligne))
+        return false;
+    int tmp = stoi(ligne);
+    if (tmp < 0)
+        return false;
+    n = unsigned(tmp);
 
     return true;
 }
@@ -440,8 +439,8 @@ vector<score> chargerScores (const string & nomFichier)
     for (getline(ifs, ligneCourante) ;!ifs.eof(); getline(ifs, ligneCourante))
     {
         // pseudo
-        if (estCorrompu("  - pseudo", ligneCourante)) continue;
-        string pseudo = ligneCourante.substr(ligneCourante.find(':')+2);
+        if ( estCorrompu("  - pseudo", ligneCourante) || ligneCourante.find(':')+2 >= ligneCourante.size()) continue;
+        string pseudo = ligneCourante.substr(ligneCourante.find(':')+2); // est corrompu vérifie le : donc pas de soucis ptetre débordement de tableau
 
         // nbCoup
         unsigned nbCoup;
@@ -449,7 +448,7 @@ vector<score> chargerScores (const string & nomFichier)
 
         // niveau
         getline(ifs, ligneCourante);
-        if ( ifs.eof() || estCorrompu("    niveau", ligneCourante) ) continue;
+        if ( ifs.eof() || estCorrompu("    niveau", ligneCourante) || ligneCourante.find(':')+2 >= ligneCourante.size()) continue;
         string niveau = ligneCourante.substr(ligneCourante.find(':')+2);
 
         VecScore.push_back(score{pseudo,nbCoup,niveau});

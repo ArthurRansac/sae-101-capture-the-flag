@@ -1,25 +1,31 @@
 scores:
   - pseudo: dada
+    nbCoups: 5
+    niveau: DuoRun11x11
+  - pseudo: dada
+    nbCoups: 7
+    niveau: Solo11x11
+  - pseudo: dada
+    nbCoups: 10
+    niveau: DuoRun11x11
+  - pseudo: dada
+    nbCoups: 10
+    niveau: SoloDuoRun11x11
+  - pseudo: dada
+    nbCoups: 11
+    niveau: Solo11x11
+  - pseudo: dadada
+    nbCoups: 16
+    niveau: Solo11x11
+  - pseudo: dada
+    nbCoups: 17
+    niveau: build_yaml_files/niveau_personnalisable/niveauTest.yaml
+  - pseudo: fajs
+    nbCoups: 18
+    niveau: DuoRun11x11
+  - pseudo: fash
+    nbCoups: 18
+    niveau: SoloDuoRun11x11
+  - pseudo: dada
     nbCoups: 20
     niveau: build_yaml_files/niveau_personnalisable/niveauTest.yaml
-  - pseudo: duo1
-    nbCoups: 21
-    niveau: rand11x11
-  - pseudo: sssss
-    nbCoups: 22
-    niveau: niveau1.yaml 
-  - pseudo: best
-    nbCoups: 23
-    niveau: rand11x11
-  - pseudo: jason
-    nbCoups: 23
-    niveau: DuoRun11x11
-  - pseudo: jaosn
-    nbCoups: 24
-    niveau: rand11x11 
-  - pseudo: waffle
-    nbCoups: 25
-    niveau: rand11x11
-  - pseudo: jasdilan
-    nbCoups: 47
-    niveau: DuoRun41x31

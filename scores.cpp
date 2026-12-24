@@ -109,9 +109,8 @@ void afficherLigneDepuisScore(const string & choixParam, const vector<score> & l
     couleursPolice.resize(listeScores.size()+1);
     for (unsigned i (1); i<Text.size(); ++i)
     {
-        // la faut voir !!!
         string TmpVar = recupStringDepuisScore(choixParam,i,listeScores);
-        if (TmpVar.size()%2==0)
+        if (TmpVar.size()%2==0) // on rend impaire c plus simple
             TmpVar+=" ";
         if (TmpVar.size() > kTailleMaxDuPseudo)
             TmpVar.resize(kTailleMaxDuPseudo); // toncature du pseudo
@@ -123,7 +122,7 @@ void afficherLigneDepuisScore(const string & choixParam, const vector<score> & l
 
 
 /**
- * @brief fonction ayant pour but d'afficher un top 10 des score dans un tableau et avec des couleurs
+ * @brief fonction ayant pour but d'afficher un top 10 des score dans un tableau et avec des couleurs peut avoir des prblm si on met des signes louche dans le pseudo genre
  * @param listeScores pour récupérer les scores des 10 premiers joueurs
  */
 void afficherTop10 (const vector<score> & listeScores)

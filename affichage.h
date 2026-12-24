@@ -27,8 +27,8 @@ void afficherPlusieursBoxCoteACote(const std::vector<std::string> VecKtext,  std
 
 void afficherLigneSymbole(const unsigned nbrCar,char car,std::string decalageAdroite, std::string prefix,std::string suffix);
 
-void afficherUiEtLabyrinthe(const matrice2D & mat,const position & joueur,const ushort & nbCoups, const std::string niveau,
+void afficherUiEtLabyrinthe(const matrice2D & mat,const joueur & joueur1, const std::string niveau,
                             const parametres & params, const unsigned rayonBrouillardDeGuerre, const bool & estJour,
-                            const unsigned & nbrCle, const position & posJoueur2 = {0,0},const ushort & nbCoups2 = 0, const unsigned & nbrCle2 = 0);
+                            const joueur & joueur2 );
 
 #endif // AFFICHAGE_H
