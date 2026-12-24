@@ -32,8 +32,9 @@ void pause(double duree) // en seconde peut être utile à voir
  * @param params pour pouvoir récupérer les touche depuis la config car l'affichage des tool tips sur les touches et modulaire bien sur
  * @return on renvoie notre choix de bouton sous forme d'une string étant le texte de ce bouton
  * ( tout les textes de boutons des différents menu sont stocké dans constantes.h ( pas choisi des index ou nombre de bouton pour une meilleurs sémantique et debug aussi ))
+ * @param listeScores permet d'être transféré dans la fonction de gestion du choix des menu
  */
-string menuPrincipal(parametres & params)
+void menuPrincipal(parametres & params, vector<score> & listeScores )
 {
 
     // seed pour l'aléatoire
@@ -49,6 +50,8 @@ string menuPrincipal(parametres & params)
     vector<unsigned> CouleursFond {kVert,kMagenta,kCyan,kRouge};
 
     clearScreen();
+
+    // le ppal
     for (;;)
     {
 
@@ -63,7 +66,7 @@ string menuPrincipal(parametres & params)
         c = getch(); // regarde si on donne une instruction
         GestionCuseur(posCurseur,c,params, TextsBoutonMenuPrincipale.size());
         if (c == params.toucheSelect)
-            return TextsBoutonMenuPrincipale[posCurseur];
+            gestionMenuPrincipal(TextsBoutonMenuPrincipale[posCurseur], params, listeScores);
         clearScreen();
     }
 }
@@ -106,14 +109,14 @@ void GestionCuseur(unsigned & posCurseur,const char c, const parametres & params
  * (différents boutons <selection mode de jeu>, <choix taille grille>, <consulter top 10>, <consulter regle> )
  * @param choix le texte stocké dans constante.h du bouton appuyé pas l'utilisateur permet de savoir lequel à était appuyé tout simplement
  * @param params permet d'être transféré dans les différents fonction appelées en fonction du choix fait
- * @param ListeScores permet d'être transféré dans les différents fonction appelées en fonction du choix fait
+ * @param listeScores permet d'être transféré dans les différents fonction appelées en fonction du choix fait
  */
-void gestionMenuPrincipal(const string choix,parametres & params, vector<score> & ListeScores)
+void gestionMenuPrincipal(const string choix,parametres & params, vector<score> & listeScores)
 {
     if (choix == TextsBoutonMenuPrincipale[0])
     {
         // lancement de sélection des différents mode de jeu
-        menuSelectionModeDeJeu(params,ListeScores);
+        menuSelectionModeDeJeu(params,listeScores);
     }
     if (choix == TextsBoutonMenuPrincipale[1])
     {
@@ -122,7 +125,7 @@ void gestionMenuPrincipal(const string choix,parametres & params, vector<score> 
     }
     if (choix == TextsBoutonMenuPrincipale[2])
     {
-        menuTop10(ListeScores);
+        menuTop10(listeScores);
     }
     if (choix == TextsBoutonMenuPrincipale[3])
     {
@@ -140,11 +143,11 @@ void afficherRevenirAuMenuPrincipal()
 
 /**
  * @brief une fonction intermédiaire qui permet l'affichage à l'aide d'autre fonction du menu du classement, gère aussi l'affichage des indications pour en sortir et le fait d'en sortir
- * @param ListeScores pour récupérer les scores qui ont été chargé depuis le fichier scores.yaml et le transféré à la fonction afficherTop10
+ * @param listeScores pour récupérer les scores qui ont été chargé depuis le fichier scores.yaml et le transféré à la fonction afficherTop10
  */
-void menuTop10(const vector<score> & ListeScores)
+void menuTop10(const vector<score> & listeScores)
 {
-    afficherTop10(ListeScores);
+    afficherTop10(listeScores);
     afficherRevenirAuMenuPrincipal();
     getch(); // va attendre jusqua une entrée clavier pour arréter l'affichage et revenir au menu principal qui est la fonction qui l'appel
 }
@@ -152,9 +155,9 @@ void menuTop10(const vector<score> & ListeScores)
 /**
  * @brief affiche et gère le menu complet de choix des modes de jeu et les fait de revenir au menu principal
  * @param params pour récupérer les différentes touches nécessaire dans la config
- * @param ListeScores pour être transféré dans la selection du mode qui lui même la tranféfer au lancement du jeu qui en a besoin
+ * @param listeScores pour être transféré dans la selection du mode qui lui même la tranféfer au lancement du jeu qui en a besoin
  */
-void menuSelectionModeDeJeu(const parametres & params, vector<score> & ListeScores)
+void menuSelectionModeDeJeu(const parametres & params, vector<score> & listeScores)
 {
     vector<unsigned> BorduresW {unsigned(rand()%13+6),unsigned(rand()%8+2),unsigned(rand()%8+2),unsigned(rand()%8+2),unsigned(rand()%8+2)};
     vector<unsigned> BorduresH {unsigned(rand()%8+1),unsigned(rand()%8+1),unsigned(rand()%8+1),unsigned(rand()%8+1),unsigned(rand()%8+2)};
@@ -180,7 +183,7 @@ void menuSelectionModeDeJeu(const parametres & params, vector<score> & ListeScor
 
         if (c == params.toucheSelect)
         {
-            if (!GestionMenuChoixMode(TextsBoutonModeJeu[posCurseur],params,ListeScores))
+            if (!GestionMenuChoixMode(TextsBoutonModeJeu[posCurseur],params,listeScores))
                 return;
         }
         clearScreen();
@@ -191,35 +194,35 @@ void menuSelectionModeDeJeu(const parametres & params, vector<score> & ListeScor
  * @brief gère la selection d'un mode de jeu entre <aléatoire>, <chargement depuis fichier>, <campagne>, <revenir au menu principal> et appel les fonctions correspondante selon le choix fait
  * @param choix le texte stocké dans constante.h du bouton appuyé pas l'utilisateur permet de savoir lequel à était appuyé tout simplement
  * @param params pour pouvoir être transféré dans les différents lancement qui en ont besoin dont le jeu qui a besoin de la config
- * @param ListeScores pour pouvoir être transféré dans les différents lancement qui en ont besoin dont le jeu qui a besoin de la liste des scores pour la mettre à jour
+ * @param listeScores pour pouvoir être transféré dans les différents lancement qui en ont besoin dont le jeu qui a besoin de la liste des scores pour la mettre à jour
  * @return on va lancer le jeu et à la fin seulement le return false va s'effectuer et nous permettre de dire à la fonction afficheSelectionModeDeJeu de aussi se stoper,
  * et donc nous faire remonter directement au menu principal à la fin d'une partie. Si vrai c'est que rien a été fait ne devrait pas arriver mais on sait jamais
  *  ( l'idée c'est que false nous fait revenir au menu principal )
  */
-bool GestionMenuChoixMode(const string choix,const parametres & params, vector<score> & ListeScores)
+bool GestionMenuChoixMode(const string choix,const parametres & params, vector<score> & listeScores)
 {
     clearScreen();
     if (choix == TextsBoutonModeJeu[0])
     {
         // lancement du jeu en mode aléatoire
-        lancerModeAleatoire(params,ListeScores, choix);
+        lancerModeAleatoire(params,listeScores, choix);
         return false;
     }
     if (choix == TextsBoutonModeJeu[1])
     {
         // lancement du jeu en chargement depuis fichier
-        lancerModeDepuisFichier(params,ListeScores);
+        lancerModeDepuisFichier(params,listeScores);
         return false;
     }
     if (choix == TextsBoutonModeJeu[2])
     {
         // lancemnt du jeu en mode campagne
-        lancerModeCampagne(params, ListeScores);
+        lancerModeCampagne(params, listeScores);
         return false;
     }
     if (choix == TextsBoutonModeJeu[3])
     {
-        menuSelectionModeDeJeuDuo(params, ListeScores);
+        menuSelectionModeDeJeuDuo(params, listeScores);
         return true;
     }
     if (choix == TextsBoutonModeJeu[4])
@@ -276,10 +279,10 @@ void menuRegle()
 /**
  * @brief affiche et gère le menu complet de choix des modes de jeu en duo et permet de revenir au menu précédent aussi, les differentes menu comme ça peuvent presque être réunis sous une fonction à voir pour la gestion du choix du menu qui est quand même complexe à factoriser
  * @param params pour récupérer les différentes touches nécessaire dans la config
- * @param ListeScores pour être transféré dans la selection du mode qui lui même la tranféfer au lancement du jeu qui en a besoin
+ * @param listeScores pour être transféré dans la selection du mode qui lui même la tranféfer au lancement du jeu qui en a besoin
  *
  */
-void menuSelectionModeDeJeuDuo(const parametres & params, vector<score> & ListeScores)
+void menuSelectionModeDeJeuDuo(const parametres & params, vector<score> & listeScores)
 {
     vector<unsigned> BorduresW {unsigned(rand()%13+6),unsigned(rand()%8+2),unsigned(rand()%8+2)};
     vector<unsigned> BorduresH {unsigned(rand()%8+1),unsigned(rand()%8+1),unsigned(rand()%8+1)};
@@ -304,7 +307,7 @@ void menuSelectionModeDeJeuDuo(const parametres & params, vector<score> & ListeS
 
         if (c == params.toucheSelect)
         {
-            if (!GestionMenuChoixModeDuo(TextsBoutonModeJeuDuo[posCurseur],params,ListeScores))
+            if (!GestionMenuChoixModeDuo(TextsBoutonModeJeuDuo[posCurseur],params,listeScores))
                 return;
         }
         clearScreen();
@@ -315,24 +318,23 @@ void menuSelectionModeDeJeuDuo(const parametres & params, vector<score> & ListeS
  * @brief gère la selection d'un mode de jeu entre <aléatoire>, <chargement depuis fichier>, <campagne>, <revenir au menu principal> et appel les fonctions correspondante selon le choix fait
  * @param choix le texte stocké dans constante.h du bouton appuyé pas l'utilisateur permet de savoir lequel à était appuyé tout simplement
  * @param params pour pouvoir être transféré dans les différents lancement qui en ont besoin dont le jeu qui a besoin de la config
- * @param ListeScores pour pouvoir être transféré dans les différents lancement qui en ont besoin dont le jeu qui a besoin de la liste des scores pour la mettre à jour
+ * @param listeScores pour pouvoir être transféré dans les différents lancement qui en ont besoin dont le jeu qui a besoin de la liste des scores pour la mettre à jour
  * @return on va lancer le jeu et à la fin seulement le return false va s'effectuer et nous permettre de dire à la fonction afficheSelectionModeDeJeu de aussi se stoper,
  * et donc nous faire remonter directement au menu principal à la fin d'une partie. Si vrai c'est que rien a été fait ne devrait pas arriver mais on sait jamais
  *  ( l'idée c'est que false nous fait revenir au menu principal )
  */
-bool GestionMenuChoixModeDuo(const string choix,const parametres & params, vector<score> & ListeScores)
+bool GestionMenuChoixModeDuo(const string choix,const parametres & params, vector<score> & listeScores)
 {
     clearScreen();
     if (choix == TextsBoutonModeJeuDuo[0])
     {
         // lancement du jeu duo course
-        lancerModeAleatoire(params,ListeScores, choix);
+        lancerModeAleatoire(params,listeScores, choix);
         return false;
     }
     if (choix == TextsBoutonModeJeuDuo[1])
     {
         // lancement du jeu duo capture & return
-        //lancerModeDepuisFichier(params,ListeScores);
         return false;
     }
     {

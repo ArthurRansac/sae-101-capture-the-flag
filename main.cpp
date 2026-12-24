@@ -57,11 +57,8 @@ int main () {
     vector<score> listeScores;
     listeScores = chargerScores("build_yaml_files/scores.yaml");
     // le ppal en gros
-    for (;;)
-    {
-        string choixMenu = menuPrincipal(params);
-        gestionMenuPrincipal(choixMenu, params,listeScores);
-    }
+
+        menuPrincipal(params,listeScores);
 
     return 0;
 }

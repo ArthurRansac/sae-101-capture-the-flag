@@ -14,6 +14,7 @@ university project in team of 3, dev a Capture the flag in the terminal on Ubunt
 - Ecran fin de partie implémentation(easy) et création (besoin stylé donc hard)
 - ennemi 'M' all (...)
 - mode 2 joueur il manque juste l'implementation du mode capture & return (hard)
+- pour le rapport en pdf il serait bien de faire un schéma de toute l'arboresence du menu donc vrm expliquer le code,  et expliquer toutes les features et surtout pourquoi comme ça et pas autrement + difficulté je pense. (se renseigner dessus aussi peut être si d'autre grp on + d'info) 
 
 # En plus #
 

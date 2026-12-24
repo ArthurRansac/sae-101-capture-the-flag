@@ -11,6 +11,9 @@ scores:
   - pseudo: best
     nbCoups: 23
     niveau: rand11x11
+  - pseudo: jason
+    nbCoups: 23
+    niveau: DuoRun11x11
   - pseudo: jaosn
     nbCoups: 24
     niveau: rand11x11 
