@@ -53,7 +53,7 @@ const unsigned kRayonBrouillardDeGuerreNuitDefaut = 6;
 
 const unsigned kTailleMaxDuPseudo = 13; // ps liée avec l'affichage des pseudo dans le classement aussi ça fait la taille max de l'affichage des scores donc aussi du niveau du nbCoup et tt
 
-const std::vector<std::string> TextsBoutonMenuPrincipale {"selection mode de jeu", "choix taille grille", "consulter top10", "consulter regles"};
+const std::vector<std::string> TextsBoutonMenuPrincipal {"selection mode de jeu", "choix taille grille", "consulter top10", "consulter regles"};
 const std::vector<std::string> TextsBoutonModeJeu {"aleatoire","charge depuis fichier", "campagne","2 joueur", "revenir au menu pricipal"};
 const std::vector<std::string> TextsBoutonModeJeuDuo {"course", "capture & retourner", "revenir au mode de jeu"};
 

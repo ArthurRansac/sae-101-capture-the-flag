@@ -25,17 +25,19 @@ void gestionCollisionEtInteractionObjet(matrice2D & mat, joueur & joueur1, int x
 
 void gestionCycleJourNuit(unsigned & compteurCoup, bool & estJour);
 
-void lancerModeCampagne(const parametres & params, std::vector<score> & ListeScores);
+void lancerModeCampagne(matrice2D & mat,joueur & joueur1, drapeau & drapeau1, std::string niveau, const parametres & params, std::vector<score> & ListeScores,
+                        Teleporteurs & mapTp, joueur & joueur2, drapeau & drapeau2);
 
 void lancementJeuGenerique(matrice2D & mat,joueur & joueur1, drapeau & drapeau1, const std::string niveau, const parametres & params, std::vector<score> & ListeScores,
                           Teleporteurs & mapTp, joueur & joueur2, drapeau & drapeau2);
 
-void lancerModeAleatoire(const parametres & params, std::vector<score> & ListeScores,const std::string & choix);
+void lancerModeEnFonctionDeChoix(const parametres & params, std::vector<score> & ListeScores,const std::string & choix = "");
 
 void GestionLancementModeAleatoireDuoEtSolo(matrice2D & mat,joueur & joueur1, drapeau & drapeau1, std::string niveau, const parametres & params, std::vector<score> & ListeScores,
                                             Teleporteurs & mapTp, joueur & joueur2, drapeau & drapeau2, const std::string & choix);
 
-void lancerModeDepuisFichier(const parametres & params, std::vector<score> & ListeScores);
+void lancerModeDepuisFichier(matrice2D & mat,joueur & joueur1, drapeau & drapeau1, std::string niveau, const parametres & params, std::vector<score> & ListeScores,
+                             Teleporteurs & mapTp, joueur & joueur2, drapeau & drapeau2);
 
 void gestionScoreFinPartie(std::vector<score> & ListeScores,const ushort & nbCoups,const std::string & niveau, const parametres & params);
 

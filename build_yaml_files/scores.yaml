@@ -8,6 +8,9 @@ scores:
   - pseudo: dada
     nbCoups: 5
     niveau: DuoRun11x11
+  - pseudo: oooo
+    nbCoups: 5
+    niveau: Solo7x7
   - pseudo: blibli
     nbCoups: 6
     niveau: Solo11x11
@@ -25,7 +28,4 @@ scores:
     niveau: SoloDuoRun11x11
   - pseudo: dada
     nbCoups: 11
-    niveau: Solo11x11
-  - pseudo: jason
-    nbCoups: 14
     niveau: Solo11x11

@@ -141,7 +141,7 @@ void gestionCollisionEtInteractionObjet(matrice2D & mat, joueur & joueurUtil, in
  * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
  * @param ListeScores pour être transféré dans la fonction lancementJeuOriginal
  */
-void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores,const string & choix)
+void lancerModeEnFonctionDeChoix(const parametres & params, vector<score> & ListeScores,const string & choix)
 {
     couleurPolice (kNoir);
     couleurFond(kBlanc);
@@ -161,17 +161,21 @@ void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores,
 
     // choix
     string niveau;
+    clearScreen();
 
-    initMat(mat, params.nbrL, params.nbrC, joueur1.pos, drapeau1.pos, params);
-    cout << mat.size() << endl;
-    niveau = to_string(params.nbrC) + 'x' + to_string(params.nbrL); // utilisation de to_string pour la concaténation https://en.cppreference.com/cpp/string/basic_string/to_string
-
-    ajouterDesPorteEtCleDansLeLabyrinthe(mat,params, joueur1.pos); // si on part du joueur 1 pour rajouter les porte ça marchera aussi pour le joueur 2 si jamais on est en duo grâce à la ligne de départ faite
-    mapTp = ajouterDesTeleporteursDansLeLabyrinthe(mat,params);
-    ajouterDesBonusDansLeLabyrinthe(mat,params);
-
+    if (choix == TextsBoutonModeJeu[1])
+    {
+        lancerModeDepuisFichier(mat,joueur1,drapeau1, niveau,params, ListeScores, mapTp, joueur2, drapeau2);
+    }
+    else if (choix == TextsBoutonModeJeu[2])
+    {
+        lancerModeCampagne(mat,joueur1,drapeau1, niveau,params, ListeScores, mapTp, joueur2, drapeau2);
+    }
+    else
+    {
     // lancement du jeu en fonction du mode ici le mode 2 joueur course et modification des objet du mode 2 joueur domme joueur2 et drapeau2
     GestionLancementModeAleatoireDuoEtSolo(mat,joueur1,drapeau1, niveau,params, ListeScores, mapTp, joueur2, drapeau2, choix);
+    }
 }
 
 /**
@@ -190,6 +194,15 @@ void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores,
 void GestionLancementModeAleatoireDuoEtSolo(matrice2D & mat,joueur & joueur1, drapeau & drapeau1, string niveau, const parametres & params, vector<score> & ListeScores,
                                             Teleporteurs & mapTp, joueur & joueur2, drapeau & drapeau2, const string & choix)
 {
+
+    initMat(mat, params.nbrL, params.nbrC, joueur1.pos, drapeau1.pos, params);
+    cout << mat.size() << endl;
+    niveau = to_string(params.nbrC) + 'x' + to_string(params.nbrL); // utilisation de to_string pour la concaténation https://en.cppreference.com/cpp/string/basic_string/to_string
+
+    ajouterDesPorteEtCleDansLeLabyrinthe(mat,params, joueur1.pos); // si on part du joueur 1 pour rajouter les porte ça marchera aussi pour le joueur 2 si jamais on est en duo grâce à la ligne de départ faite
+    mapTp = ajouterDesTeleporteursDansLeLabyrinthe(mat,params);
+    ajouterDesBonusDansLeLabyrinthe(mat,params);
+
     if (choix == TextsBoutonModeJeuDuo[0])
     {
         joueur2.pos.abscisse = 1;
@@ -218,30 +231,22 @@ void GestionLancementModeAleatoireDuoEtSolo(matrice2D & mat,joueur & joueur1, dr
 }
 
 /**
- * @brief Permet de lancer le jeu avec le mode campagne qui va lancer plusieur niveau à la suite qui sont prédéfinis dans un dossier campagne/
+ * @brief permet de lancer le mode campagne qui va enchainer plusieur niveau jusqua ce que l'on gagne la campagne
+ *          (on peut pas vrm perdre un niveau car si on prends des dégats au pire on revient au début et on perd de nbCoup donc chill)
+ *           stocké dans build_yaml_files/campagne
+ * @param mat la grille de notre labyrtinthe pour qui va être modifié en fonction des mods et transféré à la fonction lancementJeuGenerique qui gère tous les modes de jeu à la fois
+ * @param joueur1 les infos relative au joueur numéro 1 comme la position le numéro le nombre de coup, de clé et la position de la base
+ * @param drapeau1 les infos du drapeau numéro 1 comme sa position de son numéro
+ * @param niveau une string qui va être modifié pour savoir quel mode de jeu est lancé
  * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
- * @param ListeScores pour être transféré dans la fonction lancementJeuOriginal
+ * @param ListeScores la liste des scores pour être transféré dans lancementJeuGenerique
+ * @param mapTp une map avec de couple de position permettant de gérer les téléporteur de la meilleur manière avec chaque couple qui a tp1 -> tp2 et tp2 -> tp1
+ * @param joueur2 les infos relative au joueur numéro 2 comme la position le numéro le nombre de coup, de clé et la position de la basee
+ * @param drapeau2 les infos du drapeau numéro 2 comme sa position de son numéro
  */
-void lancerModeCampagne(const parametres & params, vector<score> & ListeScores)
+void lancerModeCampagne(matrice2D & mat,joueur & joueur1, drapeau & drapeau1, string niveau, const parametres & params, vector<score> & ListeScores,
+                        Teleporteurs & mapTp, joueur & joueur2, drapeau & drapeau2)
 {
-    couleurPolice (kNoir);
-    couleurFond(kBlanc);
-
-    matrice2D mat;
-    joueur joueur1;
-    drapeau drapeau1;
-
-    Teleporteurs mapTp;
-
-    // initialisation des objet du mode duo à 0,0 pour que ça ignore bien et lance comme du solo
-    joueur joueur2;
-    joueur2.pos = {0,0};
-    joueur2.numJoueur = 2;
-    drapeau drapeau2;
-    drapeau2.pos = {0,0};
-    drapeau2.numDrapeau = 2;
-
-    clearScreen();
 
     for (const string & nomFichier : TextsNomFichiersCampagne)
     {
@@ -249,44 +254,32 @@ void lancerModeCampagne(const parametres & params, vector<score> & ListeScores)
         // lancement du jeu en fonction du mode later car en aléatoire ptetre on aura plusieur mode à voir.
         if (!initJeuFichier(nomFichier, mat, joueur1.pos, drapeau1.pos, params, mapTp))
         {
-            cout << "le fichier " << nomFichier << " est corrompu" << "on passe au prochaine niveau de la campagne" ;
+            cout << "le fichier " << nomFichier << " est corrompu" << " on passe au prochaine niveau de la campagne" ;
             continue;
         }
-        lancementJeuGenerique(mat,joueur1,drapeau1, nomFichier,params, ListeScores,mapTp, joueur2, drapeau2);
+        niveau = nomFichier;
+        lancementJeuGenerique(mat,joueur1,drapeau1, niveau,params, ListeScores,mapTp, joueur2, drapeau2);
+        clearScreen();
     }
     cout << "bien joueur vous avez réussi la campagne" << endl;
-
-
 }
 
 /**
- * @brief Permet de lancer le jeu avec le mode campagne qui va lancer plusieur niveau à la suite qui sont prédéfinis dans un dossier campagne/
+ * @brief permet lancer le mode de jeu ou on donne le nom d'un fichier yaml pour charger le niveau il sont stocké dans build_yaml_files/niveau_personnalisable
+ * @param mat la grille de notre labyrtinthe pour qui va être modifié en fonction des mods et transféré à la fonction lancementJeuGenerique qui gère tous les modes de jeu à la fois
+ * @param joueur1 les infos relative au joueur numéro 1 comme la position le numéro le nombre de coup, de clé et la position de la base
+ * @param drapeau1 les infos du drapeau numéro 1 comme sa position de son numéro
+ * @param niveau une string qui va être modifié pour savoir quel mode de jeu est lancé
  * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
- * @param ListeScores pour être transféré dans la fonction lancementJeuOriginal
+ * @param ListeScores la liste des scores pour être transféré dans lancementJeuGenerique
+ * @param mapTp une map avec de couple de position permettant de gérer les téléporteur de la meilleur manière avec chaque couple qui a tp1 -> tp2 et tp2 -> tp1
+ * @param joueur2 les infos relative au joueur numéro 2 comme la position le numéro le nombre de coup, de clé et la position de la basee
+ * @param drapeau2 les infos du drapeau numéro 2 comme sa position de son numéro
  */
-void lancerModeDepuisFichier(const parametres & params, vector<score> & ListeScores)
+void lancerModeDepuisFichier(matrice2D & mat,joueur & joueur1, drapeau & drapeau1, string niveau, const parametres & params, vector<score> & ListeScores,
+                             Teleporteurs & mapTp, joueur & joueur2, drapeau & drapeau2)
 {
 
-    couleurPolice (kNoir);
-    couleurFond(kBlanc);
-
-    matrice2D mat;
-    joueur joueur1;
-    drapeau drapeau1;
-    Teleporteurs mapTp;
-
-    // initialisation des objet du mode duo à 0,0 pour que ça ignore bien et lance comme du solo
-    joueur joueur2;
-    joueur2.pos = {0,0};
-    joueur2.numJoueur = 2;
-    drapeau drapeau2;
-    drapeau2.pos = {0,0};
-    drapeau2.numDrapeau = 2;
-
-    // choix
-    string niveau;
-
-    clearScreen();
     bool loadSucces = false;
     for (;!loadSucces;)
     {
@@ -300,7 +293,6 @@ void lancerModeDepuisFichier(const parametres & params, vector<score> & ListeSco
 
     // lancement du jeu en fonction du mode later car en aléatoire ptetre on aura plusieur mode à voir.
     lancementJeuGenerique(mat,joueur1,drapeau1, niveau,params, ListeScores,mapTp, joueur2, drapeau2);
-
 }
 
 /**

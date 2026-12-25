@@ -47,14 +47,14 @@ void menuPrincipal(parametres & params, vector<score> & listeScores )
 
         unsigned garderAncienCouleur = CouleursFond[posCurseur];
         CouleursFond[posCurseur] = kCouleurSelection;
-        afficherPlusieursBoxCoteACote(TextsBoutonMenuPrincipale,BorduresW,BorduresH,CouleursPolice,CouleursFond);
+        afficherPlusieursBoxCoteACote(TextsBoutonMenuPrincipal,BorduresW,BorduresH,CouleursPolice,CouleursFond);
         CouleursFond[posCurseur] = garderAncienCouleur;
 
         char c;
         c = getch(); // regarde si on donne une instruction
-        GestionCuseur(posCurseur,c,params, TextsBoutonMenuPrincipale.size());
+        GestionCuseur(posCurseur,c,params, TextsBoutonMenuPrincipal.size());
         if (c == params.toucheSelect)
-            gestionMenuPrincipal(TextsBoutonMenuPrincipale[posCurseur], params, listeScores);
+            gestionMenuPrincipal(TextsBoutonMenuPrincipal[posCurseur], params, listeScores);
         clearScreen();
     }
 }
@@ -103,21 +103,21 @@ void GestionCuseur(int & posCurseur,const char c, const parametres & params, con
  */
 void gestionMenuPrincipal(const string choix,parametres & params, vector<score> & listeScores)
 {
-    if (choix == TextsBoutonMenuPrincipale[0])
+    if (choix == TextsBoutonMenuPrincipal[0])
     {
         // lancement de sélection des différents mode de jeu
         menuSelectionModeDeJeu(params,listeScores);
     }
-    if (choix == TextsBoutonMenuPrincipale[1])
+    if (choix == TextsBoutonMenuPrincipal[1])
     {
         // lancement du menu de modification de la taille de la grille aléatoire
         menuChoixModificationTailleGrillePourModeAleatoire(params);
     }
-    if (choix == TextsBoutonMenuPrincipale[2])
+    if (choix == TextsBoutonMenuPrincipal[2])
     {
         menuTop10(listeScores);
     }
-    if (choix == TextsBoutonMenuPrincipale[3])
+    if (choix == TextsBoutonMenuPrincipal[3])
     {
         menuRegle();
     }
@@ -192,32 +192,20 @@ void menuSelectionModeDeJeu(const parametres & params, vector<score> & listeScor
 bool GestionMenuChoixMode(const string choix,const parametres & params, vector<score> & listeScores)
 {
     clearScreen();
-    if (choix == TextsBoutonModeJeu[0])
-    {
-        // lancement du jeu en mode aléatoire
-        lancerModeAleatoire(params,listeScores, choix);
-        return false;
-    }
-    if (choix == TextsBoutonModeJeu[1])
-    {
-        // lancement du jeu en chargement depuis fichier
-        lancerModeDepuisFichier(params,listeScores);
-        return false;
-    }
-    if (choix == TextsBoutonModeJeu[2])
-    {
-        // lancemnt du jeu en mode campagne
-        lancerModeCampagne(params, listeScores);
-        return false;
-    }
+    // soit on va dans le sous menu des mode 2 joueur soit on reviens on menu principale soit on lance l'un des mode de jeu proposé
     if (choix == TextsBoutonModeJeu[3])
     {
         menuSelectionModeDeJeuDuo(params, listeScores);
         return true;
     }
-    if (choix == TextsBoutonModeJeu[4])
+    else if (choix == TextsBoutonModeJeu[4])
     {
-        // faut revenir au menu principale
+        // faut revenir au menu principal
+        return false;
+    }
+    else
+    {
+        lancerModeEnFonctionDeChoix(params, listeScores, choix);
         return false;
     }
     return true;
@@ -316,20 +304,15 @@ void menuSelectionModeDeJeuDuo(const parametres & params, vector<score> & listeS
 bool GestionMenuChoixModeDuo(const string choix,const parametres & params, vector<score> & listeScores)
 {
     clearScreen();
-    if (choix == TextsBoutonModeJeuDuo[0])
-    {
-        // lancement du jeu duo course
-        lancerModeAleatoire(params,listeScores, choix);
-        return false;
-    }
-    if (choix == TextsBoutonModeJeuDuo[1])
-    {
-        // lancement du jeu duo capture & return
-        lancerModeAleatoire(params,listeScores, choix);
-        return false;
-    }
+    if (choix == TextsBoutonModeJeuDuo[2])
     {
         // faut revenir au menu selection mode de jeu
+        return false;
+    }
+    else
+    {
+        // lancement du jeu duo capture & return
+        lancerModeEnFonctionDeChoix(params,listeScores, choix);
         return false;
     }
     return true;
