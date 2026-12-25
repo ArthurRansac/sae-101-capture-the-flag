@@ -32,8 +32,11 @@ void lancementJeuGenerique(matrice2D & mat,joueur & joueur1, drapeau & drapeau1,
 
 void lancerModeAleatoire(const parametres & params, std::vector<score> & ListeScores,const std::string & choix);
 
+void GestionLancementModeAleatoireDuoEtSolo(matrice2D & mat,joueur & joueur1, drapeau & drapeau1, std::string niveau, const parametres & params, std::vector<score> & ListeScores,
+                                            Teleporteurs & mapTp, joueur & joueur2, drapeau & drapeau2, const std::string & choix);
+
 void lancerModeDepuisFichier(const parametres & params, std::vector<score> & ListeScores);
 
-void gestionScoreFinPartie(std::vector<score> & ListeScores,const ushort & nbCoups,const std::string & niveau);
+void gestionScoreFinPartie(std::vector<score> & ListeScores,const ushort & nbCoups,const std::string & niveau, const parametres & params);
 
 #endif // JEU_H

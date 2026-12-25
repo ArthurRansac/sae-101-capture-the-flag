@@ -23,6 +23,8 @@ using namespace std;
  */
 int main () {
 
+    // seed pour l'aléatoire
+    srand(time(NULL));
     // charger les parametres depuis yaml
     parametres params;
 

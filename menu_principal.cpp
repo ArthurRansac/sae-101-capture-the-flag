@@ -18,14 +18,6 @@
 using namespace std;
 
 
-/**
- * @brief permet de faire de petites pauses pas encore utile mais peut l'être notamment pour éviter les clignotement lors d'affichage répétés
- * @param duree un nombre réel plutôt long car time(NULL) semble être géant donc il faut ça pour éviter des problèmes
- */
-void pause(double duree) // en seconde peut être utile à voir
-{
-    while (time(NULL) < duree){}
-}
 
 /**
  * @brief la boucle principale qui permet de se deplacer dans les boutons du menu jusqua selectionner un bouton
@@ -37,13 +29,9 @@ void pause(double duree) // en seconde peut être utile à voir
 void menuPrincipal(parametres & params, vector<score> & listeScores )
 {
 
-    // seed pour l'aléatoire
-    srand(time(NULL));
-
     int posCurseur (0);
     couleurPolice(kNoir);
     couleurFond(kBlanc);
-    cout << rand() << endl;
     vector<unsigned> BorduresW {unsigned(rand()%13+6),unsigned(rand()%8+2),unsigned(rand()%8+2),unsigned(rand()%8+2)};
     vector<unsigned> BorduresH {unsigned(rand()%8+1),unsigned(rand()%8+1),unsigned(rand()%8+1),unsigned(rand()%8+1)};
     vector<unsigned> CouleursPolice {kMagenta,kNoir,kRouge,kCyan};
@@ -244,8 +232,8 @@ unsigned recupererUnUnsignedImpaireDeUtilisateur(const string & kTextDemande, co
 {
     afficherDansUneBox(kTextDemande,2,1,kNoir,kCyan); // pas de couleur en base
     string Tmp;
-    for (cin >> Tmp;!isStringDigit(Tmp) || unsigned(stoi(Tmp))%2!=1 || unsigned(stoi(Tmp)) < 5 || unsigned(stoi(Tmp)) > seuil; cin >> Tmp)
-        cout << "faut donner un nbr impaire enft" << ", entre " << 5 << " et " << seuil << endl;
+    for (cin >> Tmp;!isStringDigit(Tmp) || unsigned(stoi(Tmp))%2!=1 || unsigned(stoi(Tmp)) <= 5 || unsigned(stoi(Tmp)) > seuil; cin >> Tmp)
+        cout << "faut donner un nbr impaire enft" << ", entre " << 7 << " et " << seuil << endl;
     return unsigned(stoi(Tmp));
 }
 

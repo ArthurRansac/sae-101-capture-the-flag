@@ -14,9 +14,10 @@
 #include "predicat.h"
 #include "scores.h"
 #include "chargement_fichier.h"
+#include "objet.h"
+#include "menu_principal.h"
 
 using namespace std;
-
 
 /**
  * @brief permet de gérer les déplacement du joueur haut bas gauche droite
@@ -36,41 +37,25 @@ void bougeJeton (matrice2D & mat, char deplacement, joueur & joueur1,const param
 
     // on a 4 cas haut bas gauche droite, et 2 potentiel joueur
     if (deplacement == tolower(params.toucheHaut))
-    {
         gestionCollisionEtInteractionObjet(mat, joueur1,0,-1,params,mat.size(),0,compteurCoup,mapTp,joueur1.pos.ordonnee, joueur2,drapeau2);
-    }
     else if (deplacement == tolower(params.toucheBas))
-    {
         gestionCollisionEtInteractionObjet(mat,joueur1,0,+1,params,mat.size()-1,-1,compteurCoup,mapTp,joueur1.pos.ordonnee,joueur2,drapeau2);
-    }
     else if (deplacement == tolower(params.toucheGauche))
-    {
         gestionCollisionEtInteractionObjet(mat,joueur1,-1,0,params,mat[0].size(),0,compteurCoup,mapTp,joueur1.pos.abscisse,joueur2,drapeau2);
-    }
     else if (deplacement == tolower(params.toucheDroite))
-    {
         gestionCollisionEtInteractionObjet(mat,joueur1,1,0,params,mat[0].size()-1,-1,compteurCoup,mapTp, joueur1.pos.abscisse, joueur2,drapeau2);
-    }
     // pour le 2eme joueur si jamais on est en solo il est positionné de base en 0 0 un case inacessible dans les autres mode de jeu donc ça devrait être ok (à voir pour les niveaux personnalisable )
     if (!(joueur2.pos.abscisse == 0 && joueur2.pos.ordonnee == 0))
     {
         // on a 4 cas
         if (deplacement == tolower(params.toucheHaut2))
-        {
             gestionCollisionEtInteractionObjet(mat,joueur2,0,-1,params,mat.size(),0,compteurCoup,mapTp, joueur2.pos.ordonnee, joueur1,drapeau1);
-        }
         else if (deplacement == tolower(params.toucheBas2))
-        {
             gestionCollisionEtInteractionObjet(mat,joueur2,0,+1,params,mat.size()-1,-1,compteurCoup,mapTp,joueur2.pos.ordonnee,joueur1,drapeau1);
-        }
         else if (deplacement == tolower(params.toucheGauche2))
-        {
             gestionCollisionEtInteractionObjet(mat,joueur2,-1,0,params,mat[0].size(),0,compteurCoup,mapTp,joueur2.pos.abscisse,joueur1,drapeau1);
-        }
         else if (deplacement == tolower(params.toucheDroite2))
-        {
             gestionCollisionEtInteractionObjet(mat,joueur2,1,0,params,mat[0].size()-1,-1,compteurCoup,mapTp,joueur2.pos.abscisse,joueur1,drapeau1);
-        }
     }
 }
 
@@ -120,71 +105,34 @@ void gestionCollisionEtInteractionObjet(matrice2D & mat, joueur & joueurUtil, in
     if (int(posElemAVerif) > seuilDeb && posElemAVerif < seuilFin && (mat[joueurUtil.pos.ordonnee+y][joueurUtil.pos.abscisse+x] != params.symboleMur) ) // évtite totalement les débordement potentiels lors de mouvement dans le labyrtinthe
     {
         position anciennePos;
-        position prochainePos = {joueurUtil.pos.abscisse+x,joueurUtil.pos.ordonnee+y};
-        char prochainSymbole = mat[prochainePos.ordonnee][prochainePos.abscisse];
-        // verif si on va sur une cle
-        if (prochainSymbole == params.symboleCle)
-        {
-            // rajoute 1 cle
-            ++joueurUtil.nbCle;
-            anciennePos = actualiseJoueur(mat, joueurUtil, x, y, params);
-        }
-        // vérifie si on va sur une porte si oui regarde si on a assez de clé sinon fait rien
-        else if ( prochainSymbole == params.symbolePorte )
-        {
-            if (joueurUtil.nbCle > 0)
-            {
-                --joueurUtil.nbCle;
-                anciennePos = actualiseJoueur(mat, joueurUtil, x, y, params);
-                ++joueurUtil.nbCoup;
-                ++compteurCoup;
-            }
-        }
-        else if (prochainSymbole == params.symboleTeleporteur)
-        {
-            anciennePos = actualiseJoueur(mat, joueurUtil, x, y, params );
-            joueurUtil.pos = mapTp[joueurUtil.pos];
-            ++joueurUtil.nbCoup;
-            ++compteurCoup;
-        }
-        else if (prochainSymbole == params.symboleBonus)
-        {
-            anciennePos = actualiseJoueur(mat, joueurUtil, x, y, params );
-            if (joueurUtil.nbCoup >= 5 ) joueurUtil.nbCoup -= 5;
-            else
-                joueurUtil.nbCoup = 0;
-        }
-        else if (prochainSymbole == params.symboleJoueur)
-        {
-            anciennePos = actualiseJoueur(mat, joueurUtil,x, y, params);
-            ++joueurUtil.nbCoup;
-            ++compteurCoup;
-        }
+        position prochainePos = {joueurUtil.pos.abscisse+x,joueurUtil.pos.ordonnee+y}; // la ou on va marcher
+        char prochainSymbole = mat[prochainePos.ordonnee][prochainePos.abscisse]; // le sylmbole de la ou on va marcher
+
+
+        if (!regarderSiOnDoitOuvrirUnePorte(joueurUtil, prochainSymbole, params)) return; // si faux on est bloqué devant une porte sans clé donc on va pas bouger, on return
+
+        // on avance forcément si on arrive jusque ici on va juste avoir de potentiels comportement différent
+        anciennePos = actualiseJoueur(mat, joueurUtil, x, y, params);
+         // vu que l'on bouge on augmente le compteur de coup du jeu et nb coup du joueur qui bouge
+        ++compteurCoup;
+        ++joueurUtil.nbCoup;
+
+        // permetde regarder si on est sur un objet et agir en fonction
+        if (regarderSiOnDoitRecupUneCle(joueurUtil, prochainSymbole, params)) {}
+        else if (regarderSiOnDoitSeTeleporter(joueurUtil, prochainSymbole, params, mapTp)) {}
+        else if (regarderSiOnDoitRecupUnBonus(joueurUtil, prochainSymbole, params)) {}
+        // va voir pour ramasser le drapeau si c'est le pas le notre pour le C&R dans tous les autres mode ça arrete le jeu donc bon pas grave
+        // si il le récupère dans la course en duo vu que ça coupe
         else if (prochainePos == drapeauCible.pos)
         {
-            // si c'est pas son drapeau faut qu'il le prenne on vérifie mais normalement pas besoin car c le drapeau cible
-            if (joueurUtil.numJoueur != drapeauCible.numDrapeau)
-            {
-                joueurUtil.aDrapeauAdverse = true;
-                anciennePos = actualiseJoueur(mat, joueurUtil,x, y, params);
-                mat[joueurUtil.pos.ordonnee][joueurUtil.pos.abscisse] = params.symboleJoueur;
-                ++joueurUtil.nbCoup;
-                ++compteurCoup;
-            }
-        }
-        else
-        {
-            anciennePos = actualiseJoueur(mat, joueurUtil,x, y, params);
-            ++joueurUtil.nbCoup;
-            ++compteurCoup;
+            //  normalement pas besoin de verif que ce soit le bon drapeau car c le cible qui est donné
+            joueurUtil.aDrapeauAdverse = true;
+            mat[joueurUtil.pos.ordonnee][joueurUtil.pos.abscisse] = params.symboleJoueur;
         }
 
-
-         // si on vient de s'en aller de la position de l'autre joueur il faut donc le réécrire il y avait superposition des 2
+        // si on vient de s'en aller de la position de l'autre joueur il faut donc le réécrire il y avait superposition des 2 cas spécial
         if (anciennePos == joueurAutre.pos && mat[anciennePos.ordonnee][anciennePos.abscisse] != params.symboleTeleporteur)
-        {
             mat[anciennePos.ordonnee][anciennePos.abscisse] = params.symboleJoueur;
-        }
     }
 }
 
@@ -221,13 +169,33 @@ void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores,
     ajouterDesPorteEtCleDansLeLabyrinthe(mat,params, joueur1.pos); // si on part du joueur 1 pour rajouter les porte ça marchera aussi pour le joueur 2 si jamais on est en duo grâce à la ligne de départ faite
     mapTp = ajouterDesTeleporteursDansLeLabyrinthe(mat,params);
     ajouterDesBonusDansLeLabyrinthe(mat,params);
+
     // lancement du jeu en fonction du mode ici le mode 2 joueur course et modification des objet du mode 2 joueur domme joueur2 et drapeau2
+    GestionLancementModeAleatoireDuoEtSolo(mat,joueur1,drapeau1, niveau,params, ListeScores, mapTp, joueur2, drapeau2, choix);
+}
+
+/**
+ * @brief permet de choisir entre les 3 mode aléatoire qui existe solo, course en duo affrontement, et capture & return en duo affrontement
+ * @param mat la grille de notre labyrtinthe pour qui va être modifié en fonction des mods et transféré à la fonction lancementJeuGenerique qui gère tous les modes de jeu à la fois
+ * @param joueur1 les infos relative au joueur numéro 1 comme la position le numéro le nombre de coup, de clé et la position de la base
+ * @param drapeau1 les infos du drapeau numéro 1 comme sa position de son numéro
+ * @param niveau une string qui va être modifié pour savoir quel mode de jeu est lancé
+ * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
+ * @param ListeScores la liste des scores pour être transféré dans lancementJeuGenerique
+ * @param mapTp une map avec de couple de position permettant de gérer les téléporteur de la meilleur manière avec chaque couple qui a tp1 -> tp2 et tp2 -> tp1
+ * @param joueur2 les infos relative au joueur numéro 2 comme la position le numéro le nombre de coup, de clé et la position de la basee
+ * @param drapeau2 les infos du drapeau numéro 2 comme sa position de son numéro
+ * @param choix une string étant le nom du bouton définit dans constantes.h qui permet de savoir quel mode est lancé
+ */
+void GestionLancementModeAleatoireDuoEtSolo(matrice2D & mat,joueur & joueur1, drapeau & drapeau1, string niveau, const parametres & params, vector<score> & ListeScores,
+                                            Teleporteurs & mapTp, joueur & joueur2, drapeau & drapeau2, const string & choix)
+{
     if (choix == TextsBoutonModeJeuDuo[0])
     {
         joueur2.pos.abscisse = 1;
         niveau = "DuoRun" + niveau;
         // il faut cut la ligne du haut du labyrinth pour relier les 2 joueur et donc moins inégalité et une sorte de ligne de départ
-        mettreVideLigneLabyrinthe(mat, 1, params);   
+        mettreVideLigneLabyrinthe(mat, 1, params);
     }
     else if (choix == TextsBoutonModeJeuDuo[1])
     {
@@ -248,7 +216,6 @@ void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores,
     }
     lancementJeuGenerique(mat,joueur1,drapeau1, niveau,params, ListeScores, mapTp, joueur2, drapeau2);
 }
-
 
 /**
  * @brief Permet de lancer le jeu avec le mode campagne qui va lancer plusieur niveau à la suite qui sont prédéfinis dans un dossier campagne/
@@ -275,7 +242,6 @@ void lancerModeCampagne(const parametres & params, vector<score> & ListeScores)
     drapeau2.numDrapeau = 2;
 
     clearScreen();
-
 
     for (const string & nomFichier : TextsNomFichiersCampagne)
     {
@@ -347,7 +313,7 @@ void gestionCycleJourNuit(unsigned & compteurCoup, bool & estJour, unsigned & ra
 {
     if (compteurCoup%10 == 0)
     {
-        estJour = !(estJour != false);
+        estJour = estJour == false;
     }
     if (estJour)
         rayonBrouillardDeGuerre = kRayonBrouillardDeGuerreJourDefaut;
@@ -371,6 +337,7 @@ void gestionCycleJourNuit(unsigned & compteurCoup, bool & estJour, unsigned & ra
  * @param joueur2 les infos relative au joueur numéro 2 comme la position le numéro le nombre de coup, de clé et la position de la basee, comme dit si en 0,0 de base on ignore ça veut dire que c'est le mode solo
  * @param drapeau2 les infos du drapeau numéro 2 comme sa position de son numéroe, si jamais on est en mode duo (donc la position du second joueur différente de 0,0) alors on peut être en mode capture & return
  *       si la position du second drapeau est différente de 0,0
+ * @bug l'un des 2 joueurs peut rester appuyer alors que l'autre nn si il est le premier à rester appuyer jcrois
  */
 void lancementJeuGenerique(matrice2D & mat,joueur & joueur1, drapeau & drapeau1, const string niveau, const parametres & params, vector<score> & ListeScores,
                           Teleporteurs & mapTp, joueur & joueur2, drapeau & drapeau2)
@@ -383,7 +350,6 @@ void lancementJeuGenerique(matrice2D & mat,joueur & joueur1, drapeau & drapeau1,
     // pour le mode duo en général
     bool EstEnModeDuo = (joueur2.pos.abscisse != 0 || joueur2.pos.ordonnee != 0);
 
-
     // pour le mode capture & return
     bool EstEnmodeCaptureEtRetourner = (drapeau2.pos.abscisse != 0 || drapeau2.pos.ordonnee != 0);
 
@@ -392,13 +358,15 @@ void lancementJeuGenerique(matrice2D & mat,joueur & joueur1, drapeau & drapeau1,
     {
         // rajoute le deuxieme joueur si oui
         mat[joueur2.pos.ordonnee][joueur2.pos.abscisse] = params.symboleJoueur;
-        // et regarde si le mode capture & return est aussi lancé (que en duo donc il est imbriqué même si on devrait jamais placer le second drapeau autre part qu'en 0,0 si jamais c'est pas du duo)
+        // et regarde si le mode capture & return est aussi lancé (que en duo donc il est imbriqué
+        // même si on devrait jamais placer le second drapeau autre part qu'en 0,0 si jamais c'est pas du duo)
         if (EstEnmodeCaptureEtRetourner)
         {
             // rajoute le 2eme drapeau si oui
             mat[drapeau2.pos.ordonnee][drapeau2.pos.abscisse] = params.symboleDrapeau;
         }
     }
+    // on affiche une première fois pour avoir un affichage avant le premier mouvement (getch)
     afficherUiEtLabyrinthe(mat, joueur1, niveau, params, rayonBrouillardDeGuerre,estJour,joueur2);
 
     // on initialise les bases ou on doit ramener le drapeau, c'est la position de départ des 2 joueur, utile notamment pour le mode capture & return
@@ -412,10 +380,18 @@ void lancementJeuGenerique(matrice2D & mat,joueur & joueur1, drapeau & drapeau1,
              || ( EstEnmodeCaptureEtRetourner && !( (joueur1.aDrapeauAdverse && (joueur1.pos == joueur1.basePos)) || (joueur2.aDrapeauAdverse && (joueur2.pos == joueur2.basePos))  ) )
              );)
     {
-
+        // permet de récupérer les touches le système ne fait pas un joueur puis l'autre en duo il suffit de spam et c'est équitable
         char c =getch();
+
+        // variable pour savoir si il ya eu un mouvement ou non après
+        unsigned CompteurCoupAvantPotentielMouvement = compteurCoup;
+
         bougeJeton(mat,c ,joueur1, params, compteurCoup,mapTp,joueur2,drapeau1,drapeau2);
-        gestionCycleJourNuit(compteurCoup, estJour, rayonBrouillardDeGuerre);
+
+        // donc le temps avance on actualise le cycle jour nuit
+        if (CompteurCoupAvantPotentielMouvement != compteurCoup)
+            gestionCycleJourNuit(compteurCoup, estJour, rayonBrouillardDeGuerre);
+
         clearScreen();
         afficherUiEtLabyrinthe(mat, joueur1, niveau, params,rayonBrouillardDeGuerre,estJour, joueur2);
     }
@@ -424,12 +400,12 @@ void lancementJeuGenerique(matrice2D & mat,joueur & joueur1, drapeau & drapeau1,
     if ( (joueur1.pos == drapeau1.pos && !EstEnmodeCaptureEtRetourner) || (EstEnmodeCaptureEtRetourner && (joueur1.aDrapeauAdverse && joueur1.pos == joueur1.basePos)))
     {
         cout << "gagné joueur 1 " << endl;
-        gestionScoreFinPartie(ListeScores,joueur1.nbCoup,niveau);
+        gestionScoreFinPartie(ListeScores,joueur1.nbCoup,niveau,params);
     }
     else if ( (joueur2.pos == drapeau1.pos && !EstEnmodeCaptureEtRetourner) || (EstEnmodeCaptureEtRetourner && (joueur2.aDrapeauAdverse && joueur2.pos == joueur2.basePos)))
     {
         cout << "gagné joueur 2 " << endl;
-        gestionScoreFinPartie(ListeScores,joueur2.nbCoup,niveau);
+        gestionScoreFinPartie(ListeScores,joueur2.nbCoup,niveau,params);
     }
 }
 
@@ -439,7 +415,7 @@ void lancementJeuGenerique(matrice2D & mat,joueur & joueur1, drapeau & drapeau1,
  * @param nbCoups nombre de coup joueur peut être actualiser selon les pénalité donc son nom est plutot le score final en vrai
  * @param niveau une string étant le nom du fichier d'ou viens le niveau ou un nom si généré par aléatoire <randXxY>
  */
-void gestionScoreFinPartie(vector<score> & ListeScores,const ushort & nbCoups,const string & niveau)
+void gestionScoreFinPartie(vector<score> & ListeScores,const ushort & nbCoups,const string & niveau, const parametres & params)
 {
     string pseudo;
     // gestion du pseudo pour éviter aussi une taille trop grande en vrai on gère tt ça dans l'affichage mais bon faut quand même limiter
@@ -456,6 +432,13 @@ void gestionScoreFinPartie(vector<score> & ListeScores,const ushort & nbCoups,co
     triListeScore(ListeScores);
 
     sauvegarderScores("build_yaml_files/scores.yaml" ,ListeScores);
+    string tmp1 = "regarder le classement (" ;
+    string tmp2 = " / ?)";
+    string textDemandeSiRegarderClassementTmp = tmp1 + params.toucheSelect + tmp2;
+    afficherDansUneBox(textDemandeSiRegarderClassementTmp, 2,4,kMagenta,kCyan);
+    char c =getch();
+    if (c == params.toucheSelect)
+        menuTop10(ListeScores);
 }
 
 

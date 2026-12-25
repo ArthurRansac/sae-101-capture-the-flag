@@ -120,7 +120,6 @@ void afficherLigneDepuisScore(const string & choixParam, const vector<score> & l
     afficherPlusieursBoxCoteACote(Text,borduresW,borduresH,couleursPolice,couleursFond);
 }
 
-
 /**
  * @brief fonction ayant pour but d'afficher un top 10 des score dans un tableau et avec des couleurs peut avoir des prblm si on met des signes louche dans le pseudo genre
  * @param listeScores pour récupérer les scores des 10 premiers joueurs

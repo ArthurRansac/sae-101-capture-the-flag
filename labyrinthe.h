@@ -23,15 +23,9 @@ void initMat (matrice2D & mat, unsigned nbLigne, unsigned nbColumn,
 
 bool a2VoisinOuPlus(const matrice2D & mat,const position & pos, const parametres & params); // pas dans prédicat car c'est plutôt spécifique au labyrinthe la voir au chemin
 
-void ajouterDesPorteEtCleDansLeLabyrinthe(matrice2D & mat,const parametres & params,const position & posJoueur);
-
-Teleporteurs ajouterDesTeleporteursDansLeLabyrinthe(matrice2D & mat,const parametres & params);
-
 unsigned compterLeNbrDeVideDansLabyrinthe(const matrice2D & mat, const parametres & params);
 
 position choisirUnePositionAleatoireDansLeLabyrinthe(const matrice2D & mat);
-
-std::vector<position> ajouterDesBonusDansLeLabyrinthe(matrice2D & mat, const parametres & params);
 
 double calculerDistanceEntre2Position(const position & p1, const position & p2);
 
