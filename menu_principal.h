@@ -12,28 +12,33 @@
 #include "type.h"
 
 
+
 void pause(double duree);
 
-std::string menuPrincipal(parametres & params);
+void menuPrincipal(parametres & params, std::vector<score> & listeScores );
 
-void gestionMenuPrincipal(const std::string choix,parametres & params, std::vector<score> & ListeScores);
+void gestionMenuPrincipal(const std::string choix,parametres & params, std::vector<score> & listeScores);
 
 void sousMenuInfoDeplacement(const parametres & params);
 
-void menuTop10(const std::vector<score> & ListeScores);
+void menuTop10(const std::vector<score> & listeScores);
 
-void menuSelectionModeDeJeu(const parametres & params, std::vector<score> & ListeScores);
+void menuSelectionModeDeJeu(const parametres & params, std::vector<score> & listeScores);
 
 void sousMenuRevenirAuMenuPrincipal();
 
-void GestionCuseur(unsigned & posCurseur,const char c, const parametres & params, const size_t positionMax);
+void GestionCuseur(int & posCurseur,const char c, const parametres & params, const size_t positionMax);
 
-bool GestionMenuChoixMode(const std::string choix,const parametres & params, std::vector<score> & ListeScores);
+bool GestionMenuChoixMode(const std::string choix,const parametres & params, std::vector<score> & listeScores);
 
-unsigned recupererUnUnsignedImpaireDeUtilisateur(const std::string & kTextDemande);
+unsigned recupererUnUnsignedImpaireDeUtilisateur(const std::string & kTextDemande, const unsigned & seuil = 300);
 
 void menuChoixModificationTailleGrillePourModeAleatoire(parametres & params);
 
 void menuRegle();
+
+void menuSelectionModeDeJeuDuo(const parametres & params, std::vector<score> & listeScores);
+
+bool GestionMenuChoixModeDuo(const std::string choix,const parametres & params, std::vector<score> & listeScores);
 
 #endif // MENU_PRINCIPAL_H

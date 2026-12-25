@@ -12,7 +12,8 @@ SOURCES += \
         main.cpp \
         menu_principal.cpp \
         predicat.cpp \
-        scores.cpp
+        scores.cpp \
+        objet.cpp
 
 QMAKE_CXXFLAGS += -Wall -Wextra -pedantic
 
@@ -26,4 +27,5 @@ HEADERS += \
     menu_principal.h \
     predicat.h \
     scores.h \
-    type.h
+    type.h \
+    objet.h

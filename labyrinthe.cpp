@@ -1,4 +1,4 @@
-/**
+ /**
  * @file labyrinthe.cpp
  * @brief création du labyrinthe à partir d'un fichier yaml, aide du tp13
  * @author Arthur Ransac
@@ -95,10 +95,6 @@ void genererLabyrinthe(matrice2D & labyrinthe, unsigned nbLignes, unsigned nbCol
     }
 }
 
-
-
-
-
 /**
  * @brief permet tout en évitant les erreurs de position qui dépasse la matrice de placer un symbole dans une case
  * @param mat la grille de notre labyrtinthe
@@ -117,7 +113,6 @@ bool placerUnElementDansMat(matrice2D & mat, const position & posElem, const cha
     mat[posElem.ordonnee][posElem.abscisse] = symbol;
     return true;
 }
-
 
 /**
  * @brief permet de générer une matrice / grille du labyrinthe selon une taille donnée
@@ -218,7 +213,7 @@ position choisirUnePositionAleatoireDansLeLabyrinthe(const matrice2D & mat)
 }
 
 /**
- * @brief calcul avec pythagore la distance entre 2 position
+ * @brief calcul avec pythagore la distance entre 2 position pas manathan ou autre la mais ça peut être interessant pour des brouillards de guerre differents
  * @param p1 position 1
  * @param p2 position 2
  * @return la distance en entieur naturel entre p1 et p2
@@ -228,119 +223,6 @@ double calculerDistanceEntre2Position(const position & p1, const position & p2)
     return sqrt(pow(double(p1.ordonnee)-double(p2.ordonnee),2)+pow(double(p1.abscisse)-double(p2.abscisse),2) );
 }
 
-/**
- * @brief permet d'ajouter un nombre de couple cle porte avec chaque cle qui peut ourvir une fois n'importe qu'elle porte on gère la vérification du bon fonctionement du labyrinthe,
- *  en vérifiant à chaque fois que aucune porte ne bloque le chemin sans avoir une clé pour l'ouvrir avant
- * @param mat la grille du jeu / labyrinthe
- * @param params pour récuprérer la config yaml et le symboleVide choisit par l'utilisateur ou celui par defaut
- * @param posJoueur la position du joueur sur la grille
- * @bug factoriser tt ça
- */
-void ajouterDesPorteEtCleDansLeLabyrinthe(matrice2D & mat,const parametres & params,const position & posJoueur)
-{
-    // vérifier qu'il y a du vide dans le labyrinthe
-    unsigned compteurVide = compterLeNbrDeVideDansLabyrinthe(mat,params);
-
-    if (compteurVide == 0)
-        return; // on a pas la place pour mettre des portes potentiels
-    // choisir le nombre de porte max en fonction de la taille de la matrice
-    unsigned nbrPorte = (int(sqrt(compteurVide)/5+1)); // permet d'avoir un chiffre en fonction de la taille de la matrice
-    if (nbrPorte > kNbrPorteMax) nbrPorte = kNbrPorteMax;// recadré pour avoir max 4 porte à générer car sinon c abuseee
-
-    //afficheMatrice2D(mat,params,1000,posJoueur);
-    cout << "peut prendre qlq temps à générer les " << nbrPorte << " porte" << compteurVide << endl;
-    if (nbrPorte == 0)
-        return;
-    unsigned nbrPorteDejaAjoute (0);
-    // ajouter les portes
-
-
-    matrice2D matFinal = mat;
-
-    for (; nbrPorteDejaAjoute < nbrPorte;) // nbrPorte
-    {
-        matrice2D matModif = mat;
-        position posCle = choisirUnePositionAleatoireDansLeLabyrinthe(mat);
-        position posPor = choisirUnePositionAleatoireDansLeLabyrinthe(mat);
-        if ( matFinal[posCle.ordonnee][posCle.abscisse] == params.symboleVide && matFinal[posPor.ordonnee][posPor.abscisse] == params.symboleVide
-            && a2VoisinOuPlus(matFinal, posPor, params)
-            ) // &&  chercheSiIlExisteUnCheminEntrePointAetB(params,matModif,posCle, posPor)
-        {
-            matFinal[posPor.ordonnee][posPor.abscisse] = params.symbolePorte;
-            matModif[posPor.ordonnee][posPor.abscisse] = params.symbolePorte;
-            if ( chercheSiIlExisteUnCheminEntrePointAetB(params,matModif,posJoueur, posCle))
-            {
-                matFinal[posCle.ordonnee][posCle.abscisse] = params.symboleCle;
-                nbrPorteDejaAjoute += 1;
-            }
-            else
-            {
-                matFinal[posPor.ordonnee][posPor.abscisse] = params.symboleVide;
-            }
-        }
-    }
-    mat = matFinal;
-}
-
-
-/**
- * @brief permet d'ajouter un nombre de téléporteur liée en fonction de la taille de la matrice et du nbr de vide et d'une distance entre les 2 minimum elle meme en fonction de la tailel de la matrice
- *  en vérifiant à chaque fois que aucune porte ne bloque le chemin sans avoir une clé pour l'ouvrir avant
- * @param mat la grille du jeu / labyrinthe
- * @param params pour récuprérer la config yaml et le symboleVide choisit par l'utilisateur ou celui par defaut
- */
-Teleporteurs ajouterDesTeleporteursDansLeLabyrinthe(matrice2D & mat,const parametres & params)
-{
-    Teleporteurs mapTp;
-
-    unsigned compteurVide = compterLeNbrDeVideDansLabyrinthe(mat,params);
-    if (compteurVide == 0)
-        return mapTp;
-
-    unsigned nbrTp = (int(sqrt(compteurVide)/5+1)); // permet d'avoir un chiffre en fonction de la taille de la matrice
-    unsigned distanceMinEntreTp = sqrt(mat.size()+mat[0].size())/4;
-
-
-    unsigned nbrTpAjoute = 0;
-    for (;nbrTpAjoute < nbrTp;)
-    {
-        position posTp1 = choisirUnePositionAleatoireDansLeLabyrinthe(mat);
-        position posTp2 = choisirUnePositionAleatoireDansLeLabyrinthe(mat);
-        if (calculerDistanceEntre2Position(posTp1, posTp2) >= double(distanceMinEntreTp) && mat[posTp1.ordonnee][posTp1.abscisse] == params.symboleVide && mat[posTp2.ordonnee][posTp2.abscisse] == params.symboleVide) // faudrait check que il y ait 0 tp autours en vrai de vrai aussi des portes  car flemme d'être bloqué entre 2 porte mdr
-        {
-            placerUnElementDansMat(mat,posTp1,params.symboleTeleporteur);
-            placerUnElementDansMat(mat,posTp2,params.symboleTeleporteur);
-            mapTp[posTp1] = posTp2;
-            mapTp[posTp2] = posTp1;
-            ++nbrTpAjoute;
-        }
-    }
-    return mapTp;
-
-}
-
-vector<position> ajouterDesBonusDansLeLabyrinthe(matrice2D & mat, const parametres & params)
-{
-    vector<position> vecPosBonus;
-
-    unsigned compteurVide = compterLeNbrDeVideDansLabyrinthe(mat,params);
-    if (compteurVide == 0)
-        return vecPosBonus;
-
-    unsigned nbrBonus = (int(sqrt(compteurVide)/5+1)); // permet d'avoir un chiffre en fonction de la taille de la matrice
-
-    unsigned nbrBonusAjoute = 0;
-    for (;nbrBonusAjoute < nbrBonus;)
-    {
-        position posBonus = choisirUnePositionAleatoireDansLeLabyrinthe(mat);
-        if (mat[posBonus.ordonnee][posBonus.abscisse] == params.symboleVide)
-        {
-            placerUnElementDansMat(mat,posBonus,params.symboleBonus);
-            ++nbrBonusAjoute;
-        }
-    }
-    return vecPosBonus;
-}
 
 /**
  * @brief Permet de remplir une ligne de vide sans casser les bordure et enlever les joueur
@@ -352,8 +234,8 @@ void mettreVideLigneLabyrinthe(matrice2D & mat , const unsigned & lin, const par
 {
     for (unsigned i (1); i < mat[0].size()-1 ; ++i)
     {
-        if (mat[lin][i] != params.symboleJoueur || mat[lin][i] != params.symboleTeleporteur ||
-            mat[lin][i] != params.symboleCle || mat[lin][i] != params.symboleDrapeau) // on sait jamais si plus tard le drapeau spawn au hasard
+        if (mat[lin][i] != params.symboleJoueur && mat[lin][i] != params.symboleTeleporteur &&
+            mat[lin][i] != params.symboleCle && mat[lin][i] != params.symboleDrapeau) // on sait jamais si plus tard le drapeau spawn au hasard qu'on le coupe pas
         {
             mat[lin][i] = params.symboleVide;
         }
